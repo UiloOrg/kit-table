@@ -11,5 +11,3 @@ coverage/
 tests/artifacts/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
-README.md
-README.en.md
