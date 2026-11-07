@@ -28,7 +28,7 @@
     "format:check": "prettier --check .",
     "prepare": "simple-git-hooks",
     "test:rules": "uilo-rules check",
-    "ci": "node scripts/ci.mjs",
+    "ci": "uilo-ci",
     "dev": "vite build --watch",
     "test:watch": "vitest --environment jsdom",
     "docs:gen": "uilo-docs --root . --standalone && prettier --write README.md README.en.md",
