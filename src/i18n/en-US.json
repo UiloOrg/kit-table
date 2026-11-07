@@ -1,0 +1,15 @@
+{
+  "meta.title": "Table",
+  "meta.description": "Lightweight data table with column widths, alignment, truncation, striping, loading and empty states.",
+  "props.columns": "Column definitions.",
+  "props.rows": "Row data.",
+  "props.rowKey": "Row key field; falls back to the row index.",
+  "props.size": "Control size.",
+  "props.striped": "Alternate row background.",
+  "props.bordered": "Show outer borders.",
+  "props.loading": "Whether data is loading.",
+  "props.emptyText": "Text shown when there are no rows.",
+  "slots.cell": "Custom cell with row, column, value and index scope.",
+  "slots.empty": "Custom empty state.",
+  "examples.BasicDemo": "Basic usage"
+}
