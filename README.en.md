@@ -6,7 +6,6 @@ Lightweight data table with column widths, alignment, truncation, striping, load
 
 - Category：Data Display
 - Since：0.1.0
-- Docs：[table](../../../docs/en/components/table.md)
 
 ## Install
 
@@ -65,23 +64,23 @@ const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped'
 
 ### Props
 
-| Prop         | Type            | Default | Description                                 |
-| ------------ | --------------- | ------- | ------------------------------------------- |
-| `columns`    | `TableColumn[]` | `—`     | Column definitions.                         |
-| `rows`       | `TableRow[]`    | `—`     | Row data.                                   |
-| `rowKey?`    | `string`        | `—`     | Row key field; falls back to the row index. |
-| `size?`      | `'sm'           | 'md'`   | `'md'`                                      | Control size. |
-| `striped?`   | `boolean`       | `false` | Alternate row background.                   |
-| `bordered?`  | `boolean`       | `false` | Show outer borders.                         |
-| `loading?`   | `boolean`       | `false` | Whether data is loading.                    |
-| `emptyText?` | `string`        | `—`     | Text shown when there are no rows.          |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `TableColumn[]` | `—` | Column definitions. |
+| `rows` | `TableRow[]` | `—` | Row data. |
+| `rowKey?` | `string` | `—` | Row key field; falls back to the row index. |
+| `size?` | `'sm' | 'md'` | `'md'` | Control size. |
+| `striped?` | `boolean` | `false` | Alternate row background. |
+| `bordered?` | `boolean` | `false` | Show outer borders. |
+| `loading?` | `boolean` | `false` | Whether data is loading. |
+| `emptyText?` | `string` | `—` | Text shown when there are no rows. |
 
 ### Slots
 
-| Slot    | Description                                          |
-| ------- | ---------------------------------------------------- |
-| `cell`  | Custom cell with row, column, value and index scope. |
-| `empty` | Custom empty state.                                  |
+| Slot | Description |
+| --- | --- |
+| `cell` | Custom cell with row, column, value and index scope. |
+| `empty` | Custom empty state. |
 
 ## Examples
 
