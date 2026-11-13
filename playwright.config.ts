@@ -16,10 +16,14 @@ export default defineConfig({
     deviceScaleFactor: 2,
   },
   webServer: {
-    command: 'pnpm exec vite build --config tests/e2e/vite.config.ts && pnpm exec vite preview --config tests/e2e/vite.config.ts',
+    command:
+      'pnpm exec vite build --config tests/e2e/vite.config.ts && pnpm exec vite preview --config tests/e2e/vite.config.ts',
     url: 'http://127.0.0.1:4175',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
-  reporter: [['list'], ['@uilo/test-utils/reporter', { outputDir: `tests/artifacts/${runId}/report`, runId }]],
+  reporter: [
+    ['list'],
+    ['@uilo/test-utils/reporter', { outputDir: `tests/artifacts/${runId}/report`, runId }],
+  ],
 });

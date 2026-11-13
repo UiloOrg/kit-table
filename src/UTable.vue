@@ -104,7 +104,7 @@ const textOf = (value: unknown): string =>
   border-top: 1px solid var(--uilo-color-border-subtle);
 }
 
-.u-table.is-striped tbody tr:nth-child(even) td {
+.u-table.is-striped :where(tbody tr:nth-child(even) td) {
   background: var(--uilo-color-bg-subtle);
 }
 
@@ -164,7 +164,7 @@ const textOf = (value: unknown): string =>
   }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .u-table th,
   .u-table td {
     padding: var(--uilo-space-2);

@@ -64,23 +64,23 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 
 ### 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `columns` | `TableColumn[]` | `—` | 列定义。 |
-| `rows` | `TableRow[]` | `—` | 行数据。 |
-| `rowKey?` | `string` | `—` | 行唯一字段，未设置时使用索引。 |
-| `size?` | `'sm' | 'md'` | `'md'` | 尺寸。 |
-| `striped?` | `boolean` | `false` | 斑马纹。 |
-| `bordered?` | `boolean` | `false` | 显示外边框。 |
-| `loading?` | `boolean` | `false` | 加载中。 |
-| `emptyText?` | `string` | `—` | 空数据文案。 |
+| 属性         | 类型            | 默认值  | 说明                           |
+| ------------ | --------------- | ------- | ------------------------------ |
+| `columns`    | `TableColumn[]` | `—`     | 列定义。                       |
+| `rows`       | `TableRow[]`    | `—`     | 行数据。                       |
+| `rowKey?`    | `string`        | `—`     | 行唯一字段，未设置时使用索引。 |
+| `size?`      | `'sm'           | 'md'`   | `'md'`                         | 尺寸。 |
+| `striped?`   | `boolean`       | `false` | 斑马纹。                       |
+| `bordered?`  | `boolean`       | `false` | 显示外边框。                   |
+| `loading?`   | `boolean`       | `false` | 加载中。                       |
+| `emptyText?` | `string`        | `—`     | 空数据文案。                   |
 
 ### 插槽
 
-| 插槽 | 说明 |
-| --- | --- |
-| `cell` | 自定义单元格，scope 提供行、列、值与索引。 |
-| `empty` | 自定义空状态。 |
+| 插槽    | 说明                                       |
+| ------- | ------------------------------------------ |
+| `cell`  | 自定义单元格，scope 提供行、列、值与索引。 |
+| `empty` | 自定义空状态。                             |
 
 ## 示例
 
