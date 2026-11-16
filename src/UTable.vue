@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 
 import type { Props, Slots, TableRow } from './table.types';
 
@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<Props>(), {
   emptyText: '',
 });
 const size = useComponentSize(props, ['sm', 'md']);
+const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
 const keyOf = (row: TableRow, index: number, rowKey?: string): string | number =>
@@ -48,7 +49,7 @@ const textOf = (value: unknown): string =>
         </tr>
         <tr v-else-if="rows.length === 0" class="u-table__empty">
           <td :colspan="columns.length">
-            <slot name="empty">{{ emptyText }}</slot>
+            <slot name="empty">{{ emptyText || locale.common.empty }}</slot>
           </td>
         </tr>
         <template v-else>

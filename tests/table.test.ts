@@ -1,3 +1,4 @@
+import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
@@ -35,6 +36,17 @@ describe('UTable', () => {
       props: { columns, rows: [], emptyText: '暂无数据' },
     });
     expect(wrapper.find('.u-table__empty').text()).toBe('暂无数据');
+  });
+
+  it('空数据默认使用内置本地化文案', () => {
+    const zh = mount(UTable, { props: { columns, rows: [] } });
+    expect(zh.find('.u-table__empty').text()).toBe('暂无数据');
+
+    const en = mount(UiloConfigProvider, {
+      props: { config: { locale: enUS, localeName: 'en-US' } },
+      slots: { default: () => h(UTable, { columns, rows: [] }) },
+    });
+    expect(en.find('.u-table__empty').text()).toBe('No data');
   });
 
   it('加载状态与样式类名', () => {

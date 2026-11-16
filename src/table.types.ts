@@ -57,7 +57,8 @@ export interface Props {
    * @en Whether data is loading. */
   loading?: boolean;
   /** 空数据文案。
-   * @en Text shown when there are no rows. */
+   * @default 内置“暂无数据”（随 locale）
+   * @en Text shown when there are no rows; defaults to the current locale text. */
   emptyText?: string;
 }
 

@@ -6,17 +6,12 @@ Lightweight data table with column widths, alignment, truncation, striping, load
 
 - Category：Data Display
 - Since：0.1.0
+- Repository：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-table
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-table/style.css';
 ```
 
 ## Usage
@@ -60,20 +55,24 @@ const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped'
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop         | Type            | Default | Description                                 |
-| ------------ | --------------- | ------- | ------------------------------------------- |
-| `columns`    | `TableColumn[]` | `—`     | Column definitions.                         |
-| `rows`       | `TableRow[]`    | `—`     | Row data.                                   |
-| `rowKey?`    | `string`        | `—`     | Row key field; falls back to the row index. |
-| `size?`      | `'sm'           | 'md'`   | `'md'`                                      | Control size. |
-| `striped?`   | `boolean`       | `false` | Alternate row background.                   |
-| `bordered?`  | `boolean`       | `false` | Show outer borders.                         |
-| `loading?`   | `boolean`       | `false` | Whether data is loading.                    |
-| `emptyText?` | `string`        | `—`     | Text shown when there are no rows.          |
+| Prop         | Type            | Default                       | Description                                 |
+| ------------ | --------------- | ----------------------------- | ------------------------------------------- |
+| `columns`    | `TableColumn[]` | `—`                           | Column definitions.                         |
+| `rows`       | `TableRow[]`    | `—`                           | Row data.                                   |
+| `rowKey?`    | `string`        | `—`                           | Row key field; falls back to the row index. |
+| `size?`      | `'sm'           | 'md'`                         | `'md'`                                      | Control size. |
+| `striped?`   | `boolean`       | `false`                       | Alternate row background.                   |
+| `bordered?`  | `boolean`       | `false`                       | Show outer borders.                         |
+| `loading?`   | `boolean`       | `false`                       | Whether data is loading.                    |
+| `emptyText?` | `string`        | `内置“暂无数据”（随 locale）` | Text shown when there are no rows.          |
 
 ### Slots
 
@@ -81,7 +80,3 @@ const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped'
 | ------- | ---------------------------------------------------- |
 | `cell`  | Custom cell with row, column, value and index scope. |
 | `empty` | Custom empty state.                                  |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage

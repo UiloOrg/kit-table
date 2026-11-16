@@ -24,6 +24,9 @@ importers:
       '@uilo/cli-rules':
         specifier: ^0.1.0
         version: 0.1.0
+      '@uilo/kit-badge':
+        specifier: ^0.1.0
+        version: 0.1.0(vue@3.5.45(typescript@5.9.3))
       '@uilo/lint-config':
         specifier: ^0.1.0
         version: 0.1.0(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(typescript@5.9.3)
@@ -945,6 +948,12 @@ packages:
     resolution: {integrity: sha512-pjj3KwkKfCF5GmUg7o9skSTfblz7lWAykIkgckVNZcB7UvHux/hUMsMTOX+LQhpXbJZfuOUk/jd0bw+umabmdA==}
     engines: {node: '>=24'}
     hasBin: true
+
+  '@uilo/kit-badge@0.1.0':
+    resolution: {integrity: sha512-biEhcth4ycAoGk6SpmktSPXDo2d9hRFo3LUo9lwb9bCCqp+vUOh/PMklBN1n9xI6bD/xYTvxp3AB+e0o5ha+ew==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      vue: ^3.5.0
 
   '@uilo/kit-config@0.1.0':
     resolution: {integrity: sha512-KrM65gnCfyz5MxAL6O5DKhsMxjilNa3Cd6vVCzErcyPcxiacC69+lIE0Cht9Yj33ebvt8SWaxYS4fsWoshRjsQ==}
@@ -4204,6 +4213,10 @@ snapshots:
       typescript: 5.9.3
 
   '@uilo/cli-rules@0.1.0': {}
+
+  '@uilo/kit-badge@0.1.0(vue@3.5.45(typescript@5.9.3))':
+    dependencies:
+      vue: 3.5.45(typescript@5.9.3)
 
   '@uilo/kit-config@0.1.0(vue@3.5.45(typescript@5.9.3))':
     dependencies:

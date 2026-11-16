@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
 
-import { UTable, type TableColumn, type TableRow } from '../src';
+import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '40%' },
