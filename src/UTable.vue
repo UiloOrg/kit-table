@@ -25,7 +25,7 @@ const textOf = (value: unknown): string =>
   <div
     class="u-table"
     :class="[`u-table--${size}`, { 'is-striped': striped, 'is-bordered': bordered }]"
-    :aria-busy="loading || undefined"
+    v-bind="loading ? { 'aria-busy': 'true' } : {}"
   >
     <table>
       <thead>
