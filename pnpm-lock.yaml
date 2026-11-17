@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@uilo/kit-config':
-        specifier: ^0.1.0
-        version: 0.1.0(vue@3.5.13(typescript@5.9.3))
+        specifier: ^0.1.1
+        version: 0.1.1(vue@3.5.13(typescript@5.9.3))
     devDependencies:
       '@playwright/test':
         specifier: ^1.49.1
@@ -1113,8 +1113,8 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@uilo/kit-config@0.1.0':
-    resolution: {integrity: sha512-KrM65gnCfyz5MxAL6O5DKhsMxjilNa3Cd6vVCzErcyPcxiacC69+lIE0Cht9Yj33ebvt8SWaxYS4fsWoshRjsQ==}
+  '@uilo/kit-config@0.1.1':
+    resolution: {integrity: sha512-SRNmJ2yQe/RJIKOwR7HZRQMfVDdEGk+ripj+3hKOeEwzb0UOgP2w1kkqfE6gEOa4+kyU8PLGmR25j+MtRCNWNA==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
@@ -4706,7 +4706,7 @@ snapshots:
     dependencies:
       vue: 3.5.13(typescript@5.9.3)
 
-  '@uilo/kit-config@0.1.0(vue@3.5.13(typescript@5.9.3))':
+  '@uilo/kit-config@0.1.1(vue@3.5.13(typescript@5.9.3))':
     dependencies:
       '@uilo/kit-overlay': 0.1.0(vue@3.5.13(typescript@5.9.3))
       vue: 3.5.13(typescript@5.9.3)

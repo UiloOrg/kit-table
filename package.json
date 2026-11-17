@@ -71,7 +71,7 @@
   "packageManager": "pnpm@9.15.0",
   "prettier": "@uilo/lint-config/prettier",
   "dependencies": {
-    "@uilo/kit-config": "^0.1.0"
+    "@uilo/kit-config": "^0.1.1"
   },
   "repository": {
     "type": "git",
