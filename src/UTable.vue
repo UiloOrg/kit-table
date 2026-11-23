@@ -82,7 +82,9 @@ const textOf = (value: unknown): string =>
 }
 
 .u-table table {
+  display: table;
   width: 100%;
+  margin: 0;
   border-collapse: collapse;
   background: var(--uilo-color-bg-surface);
 }
