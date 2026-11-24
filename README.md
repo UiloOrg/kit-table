@@ -1,6 +1,8 @@
 # UTable 数据表格
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-table/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 轻量数据表格，支持列宽、对齐、省略、斑马纹、加载与空状态。
 
@@ -68,7 +70,7 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 | `columns`    | `TableColumn[]` | `—`                           | 列定义。                       |
 | `rows`       | `TableRow[]`    | `—`                           | 行数据。                       |
 | `rowKey?`    | `string`        | `—`                           | 行唯一字段，未设置时使用索引。 |
-| `size?`      | `'sm'           | 'md'`                         | `'md'`                         | 尺寸。 |
+| `size?`      | `'sm' \| 'md'`  | `'md'`                        | 尺寸。                         |
 | `striped?`   | `boolean`       | `false`                       | 斑马纹。                       |
 | `bordered?`  | `boolean`       | `false`                       | 显示外边框。                   |
 | `loading?`   | `boolean`       | `false`                       | 加载中。                       |
@@ -76,7 +78,29 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 
 ### 插槽
 
-| 插槽    | 说明                                       |
-| ------- | ------------------------------------------ |
-| `cell`  | 自定义单元格，scope 提供行、列、值与索引。 |
-| `empty` | 自定义空状态。                             |
+| 插槽    | 参数                                                                            | 说明                                       |
+| ------- | ------------------------------------------------------------------------------- | ------------------------------------------ |
+| `cell`  | `row: TableRow`<br>`column: TableColumn`<br>`value: unknown`<br>`index: number` | 自定义单元格，scope 提供行、列、值与索引。 |
+| `empty` | —                                                                               | 自定义空状态。                             |
+
+### 类型定义
+
+#### `TableColumn`
+
+表格列定义。
+
+| 字段        | 类型                            | 默认值   | 说明                  |
+| ----------- | ------------------------------- | -------- | --------------------- |
+| `key`       | `string`                        | `—`      | 字段名。              |
+| `title`     | `string`                        | `—`      | 列标题。              |
+| `width?`    | `string`                        | `—`      | 列宽，任意 CSS 长度。 |
+| `align?`    | `'left' \| 'center' \| 'right'` | `'left'` | 对齐方式。            |
+| `ellipsis?` | `boolean`                       | `false`  | 单行省略。            |
+
+#### `TableRow`
+
+表格行数据。
+
+```ts
+Record<string, unknown>;
+```

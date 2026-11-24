@@ -1,6 +1,8 @@
 # UTable Table
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-table/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Lightweight data table with column widths, alignment, truncation, striping, loading and empty states.
 
@@ -68,7 +70,7 @@ const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped'
 | `columns`    | `TableColumn[]` | `—`                           | Column definitions.                         |
 | `rows`       | `TableRow[]`    | `—`                           | Row data.                                   |
 | `rowKey?`    | `string`        | `—`                           | Row key field; falls back to the row index. |
-| `size?`      | `'sm'           | 'md'`                         | `'md'`                                      | Control size. |
+| `size?`      | `'sm' \| 'md'`  | `'md'`                        | Control size.                               |
 | `striped?`   | `boolean`       | `false`                       | Alternate row background.                   |
 | `bordered?`  | `boolean`       | `false`                       | Show outer borders.                         |
 | `loading?`   | `boolean`       | `false`                       | Whether data is loading.                    |
@@ -76,7 +78,29 @@ const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped'
 
 ### Slots
 
-| Slot    | Description                                          |
-| ------- | ---------------------------------------------------- |
-| `cell`  | Custom cell with row, column, value and index scope. |
-| `empty` | Custom empty state.                                  |
+| Slot    | Payload                                                                         | Description                                          |
+| ------- | ------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `cell`  | `row: TableRow`<br>`column: TableColumn`<br>`value: unknown`<br>`index: number` | Custom cell with row, column, value and index scope. |
+| `empty` | —                                                                               | Custom empty state.                                  |
+
+### Type definitions
+
+#### `TableColumn`
+
+Table column definition.
+
+| Field       | Type                            | Default  | Description                        |
+| ----------- | ------------------------------- | -------- | ---------------------------------- |
+| `key`       | `string`                        | `—`      | Field key.                         |
+| `title`     | `string`                        | `—`      | Column title.                      |
+| `width?`    | `string`                        | `—`      | Column width as a CSS length.      |
+| `align?`    | `'left' \| 'center' \| 'right'` | `'left'` | Text alignment.                    |
+| `ellipsis?` | `boolean`                       | `false`  | Truncate content with an ellipsis. |
+
+#### `TableRow`
+
+Table row data.
+
+```ts
+Record<string, unknown>;
+```
