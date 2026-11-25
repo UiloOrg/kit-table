@@ -8,7 +8,7 @@
 
 - 包名：`@uilo/kit-table`
 - 组件：`UTable`，目录：`packages/kit/packages/components/table`
-- 文档：`README.md` / `README.en.md` 与 `docs/` 独立文档站由 `docs:gen` 生成，禁止手改。
+- 文档：`README.md`（英文）/ `README.zh-CN.md`（中文） 与 `docs/` 独立文档站由 `docs:gen` 生成，禁止手改。
 
 ## 命令
 

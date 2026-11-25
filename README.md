@@ -1,22 +1,22 @@
-# UTable 数据表格
+# UTable Table
 
-简体中文 | [English](https://github.com/UiloOrg/kit-table/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-table/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-轻量数据表格，支持列宽、对齐、省略、斑马纹、加载与空状态。
+Lightweight data table with column widths, alignment, truncation, striping, loading and empty states.
 
-- 分类：数据展示
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
+- Category：Data Display
+- Since：0.1.0
+- Repository：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-table
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -25,10 +25,10 @@ import { UBadge } from '@uilo/kit-badge';
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
-  { key: 'name', title: '应用', width: '40%' },
-  { key: 'version', title: '版本', width: '120px' },
-  { key: 'status', title: '状态', width: '120px' },
-  { key: 'updatedAt', title: '更新时间', align: 'right', ellipsis: true },
+  { key: 'name', title: 'App', width: '40%' },
+  { key: 'version', title: 'Version', width: '120px' },
+  { key: 'status', title: 'Status', width: '120px' },
+  { key: 'updatedAt', title: 'Updated', align: 'right', ellipsis: true },
 ];
 
 const rows: TableRow[] = [
@@ -44,7 +44,7 @@ const rows: TableRow[] = [
 ];
 
 const statusOf = (value: unknown) => (value === 'running' ? 'success' : 'neutral');
-const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停止');
+const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped');
 </script>
 
 <template>
@@ -57,49 +57,49 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性         | 类型            | 默认值                        | 说明                           |
-| ------------ | --------------- | ----------------------------- | ------------------------------ |
-| `columns`    | `TableColumn[]` | `—`                           | 列定义。                       |
-| `rows`       | `TableRow[]`    | `—`                           | 行数据。                       |
-| `rowKey?`    | `string`        | `—`                           | 行唯一字段，未设置时使用索引。 |
-| `size?`      | `'sm' \| 'md'`  | `'md'`                        | 尺寸。                         |
-| `striped?`   | `boolean`       | `false`                       | 斑马纹。                       |
-| `bordered?`  | `boolean`       | `false`                       | 显示外边框。                   |
-| `loading?`   | `boolean`       | `false`                       | 加载中。                       |
-| `emptyText?` | `string`        | `内置“暂无数据”（随 locale）` | 空数据文案。                   |
+| Prop         | Type            | Default                       | Description                                 |
+| ------------ | --------------- | ----------------------------- | ------------------------------------------- |
+| `columns`    | `TableColumn[]` | `—`                           | Column definitions.                         |
+| `rows`       | `TableRow[]`    | `—`                           | Row data.                                   |
+| `rowKey?`    | `string`        | `—`                           | Row key field; falls back to the row index. |
+| `size?`      | `'sm' \| 'md'`  | `'md'`                        | Control size.                               |
+| `striped?`   | `boolean`       | `false`                       | Alternate row background.                   |
+| `bordered?`  | `boolean`       | `false`                       | Show outer borders.                         |
+| `loading?`   | `boolean`       | `false`                       | Whether data is loading.                    |
+| `emptyText?` | `string`        | `内置“暂无数据”（随 locale）` | Text shown when there are no rows.          |
 
-### 插槽
+### Slots
 
-| 插槽    | 参数                                                                            | 说明                                       |
-| ------- | ------------------------------------------------------------------------------- | ------------------------------------------ |
-| `cell`  | `row: TableRow`<br>`column: TableColumn`<br>`value: unknown`<br>`index: number` | 自定义单元格，scope 提供行、列、值与索引。 |
-| `empty` | —                                                                               | 自定义空状态。                             |
+| Slot    | Payload                                                                         | Description                                          |
+| ------- | ------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `cell`  | `row: TableRow`<br>`column: TableColumn`<br>`value: unknown`<br>`index: number` | Custom cell with row, column, value and index scope. |
+| `empty` | —                                                                               | Custom empty state.                                  |
 
-### 类型定义
+### Type definitions
 
 #### `TableColumn`
 
-表格列定义。
+Table column definition.
 
-| 字段        | 类型                            | 默认值   | 说明                  |
-| ----------- | ------------------------------- | -------- | --------------------- |
-| `key`       | `string`                        | `—`      | 字段名。              |
-| `title`     | `string`                        | `—`      | 列标题。              |
-| `width?`    | `string`                        | `—`      | 列宽，任意 CSS 长度。 |
-| `align?`    | `'left' \| 'center' \| 'right'` | `'left'` | 对齐方式。            |
-| `ellipsis?` | `boolean`                       | `false`  | 单行省略。            |
+| Field       | Type                            | Default  | Description                        |
+| ----------- | ------------------------------- | -------- | ---------------------------------- |
+| `key`       | `string`                        | `—`      | Field key.                         |
+| `title`     | `string`                        | `—`      | Column title.                      |
+| `width?`    | `string`                        | `—`      | Column width as a CSS length.      |
+| `align?`    | `'left' \| 'center' \| 'right'` | `'left'` | Text alignment.                    |
+| `ellipsis?` | `boolean`                       | `false`  | Truncate content with an ellipsis. |
 
 #### `TableRow`
 
-表格行数据。
+Table row data.
 
 ```ts
 Record<string, unknown>;
