@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-table",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue UTable 组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -58,7 +58,7 @@
     "vitest": "^2.1.8",
     "vue": "3.5.13",
     "vue-tsc": "^2.2.0",
-    "@uilo/kit-badge": "^0.1.0",
+    "@uilo/kit-badge": "^0.2.0",
     "@vitest/browser": "2.1.9",
     "playwright": "^1.65.1"
   },
@@ -82,5 +82,9 @@
   "publishConfig": {
     "registry": "http://localhost:4873",
     "access": "restricted"
+  },
+  "uilo": {
+    "name": "UTable",
+    "since": "0.1.0"
   }
 }
