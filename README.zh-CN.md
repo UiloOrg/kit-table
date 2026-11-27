@@ -9,6 +9,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
+- 文档：[uilo.dev/zh-CN/components/table](https://uilo.dev/zh-CN/components/table)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-table
 ```
 
 ## 使用
+
+```ts
+import { UTable } from '@uilo/kit-table';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -56,10 +63,6 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
   </UTable>
 </template>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

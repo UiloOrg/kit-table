@@ -9,6 +9,7 @@ Lightweight data table with column widths, alignment, truncation, striping, load
 - Category：Data Display
 - Since：0.1.0
 - Repository：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
+- Documentation：[uilo.dev/components/table](https://uilo.dev/components/table)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-table
 ```
 
 ## Usage
+
+```ts
+import { UTable } from '@uilo/kit-table';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -57,24 +64,20 @@ const labelOf = (value: unknown) => (value === 'running' ? 'Running' : 'Stopped'
 </template>
 ```
 
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
-
 ## API
 
 ### Props
 
-| Prop         | Type            | Default                       | Description                                 |
-| ------------ | --------------- | ----------------------------- | ------------------------------------------- |
-| `columns`    | `TableColumn[]` | `—`                           | Column definitions.                         |
-| `rows`       | `TableRow[]`    | `—`                           | Row data.                                   |
-| `rowKey?`    | `string`        | `—`                           | Row key field; falls back to the row index. |
-| `size?`      | `'sm' \| 'md'`  | `'md'`                        | Control size.                               |
-| `striped?`   | `boolean`       | `false`                       | Alternate row background.                   |
-| `bordered?`  | `boolean`       | `false`                       | Show outer borders.                         |
-| `loading?`   | `boolean`       | `false`                       | Whether data is loading.                    |
-| `emptyText?` | `string`        | `内置“暂无数据”（随 locale）` | Text shown when there are no rows.          |
+| Prop         | Type            | Default                             | Description                                 |
+| ------------ | --------------- | ----------------------------------- | ------------------------------------------- |
+| `columns`    | `TableColumn[]` | `—`                                 | Column definitions.                         |
+| `rows`       | `TableRow[]`    | `—`                                 | Row data.                                   |
+| `rowKey?`    | `string`        | `—`                                 | Row key field; falls back to the row index. |
+| `size?`      | `'sm' \| 'md'`  | `'md'`                              | Control size.                               |
+| `striped?`   | `boolean`       | `false`                             | Alternate row background.                   |
+| `bordered?`  | `boolean`       | `false`                             | Show outer borders.                         |
+| `loading?`   | `boolean`       | `false`                             | Whether data is loading.                    |
+| `emptyText?` | `string`        | `Built-in "No data" (locale-aware)` | Text shown when there are no rows.          |
 
 ### Slots
 
