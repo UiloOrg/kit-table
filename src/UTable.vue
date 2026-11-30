@@ -21,11 +21,32 @@ export interface TableColumn {
    * @default false
    * @en Truncate content with an ellipsis. */
   ellipsis?: boolean;
+  /**
+   * 是否可排序。
+   * @default false
+   * @en Whether the column is sortable.
+   */
+  sortable?: boolean;
 }
 
 /** 表格行数据。
  * @en Table row data. */
 export type TableRow = Record<string, unknown>;
+
+/** 排序方向。
+ * @en Sort direction. */
+export type TableSortOrder = 'asc' | 'desc';
+
+/** 排序变化。
+ * @en Sort change payload. */
+export interface TableSortChange {
+  /** 排序字段；空字符串表示取消排序。
+   * @en Sort key; an empty string clears sorting. */
+  key: string;
+  /** 排序方向；`null` 表示取消排序。
+   * @en Sort order; `null` clears sorting. */
+  order: TableSortOrder | null;
+}
 
 /** 表格属性。
  * @en Table props. */
@@ -62,6 +83,69 @@ export interface Props {
    * @defaultEn Built-in "No data" (locale-aware)
    * @en Text shown when there are no rows; defaults to the current locale text. */
   emptyText?: string;
+  /** 表格说明。
+   * @en Table caption. */
+  caption?: string;
+  /** 显示选择列。
+   * @default false
+   * @en Show a selection column. */
+  selectable?: boolean;
+  /** 已选行 key。
+   * @en Selected row keys; controlled. */
+  selectedKeys?: (string | number)[];
+  /** 默认已选行 key。
+   * @en Default selected row keys; uncontrolled. */
+  defaultSelectedKeys?: (string | number)[];
+  /** 排序字段；传入时受控。
+   * @en Sort key; controlled when provided. */
+  sortKey?: string;
+  /** 排序方向；传入时受控。
+   * @en Sort order; controlled when provided. */
+  sortOrder?: TableSortOrder | null;
+  /** 默认排序字段。
+   * @en Default sort key. */
+  defaultSortKey?: string;
+  /**
+   * 默认排序方向。
+   * @default 'asc'
+   * @en Default sort order.
+   */
+  defaultSortOrder?: TableSortOrder;
+  /**
+   * 固定表头。
+   * @default false
+   * @en Keep the header visible while scrolling.
+   */
+  stickyHeader?: boolean;
+  /** 最大高度，超出后纵向滚动。
+   * @en Maximum height before vertical scrolling. */
+  maxHeight?: string | number;
+  /**
+   * 加载骨架行数。
+   * @default 3
+   * @en Number of skeleton rows while loading.
+   */
+  loadingRows?: number;
+}
+
+/** 表格事件。
+ * @en Table emits. */
+export interface Emits {
+  /** 已选行 key 变化。
+   * @en Selected row keys changed. */
+  'update:selectedKeys': [keys: (string | number)[]];
+  /** 已选行变化。
+   * @en Selected rows changed. */
+  'selection-change': [keys: (string | number)[], rows: TableRow[]];
+  /** 排序字段变化。
+   * @en Sort key changed. */
+  'update:sortKey': [key: string];
+  /** 排序方向变化。
+   * @en Sort order changed. */
+  'update:sortOrder': [order: TableSortOrder | null];
+  /** 排序变化。
+   * @en Sort changed. */
+  'sort-change': [change: TableSortChange];
 }
 
 /** 表格插槽。
@@ -77,7 +161,9 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { UCheckbox } from '@uilo/kit-checkbox';
 import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { computed, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   rowKey: '',
@@ -85,59 +171,280 @@ const props = withDefaults(defineProps<Props>(), {
   bordered: false,
   loading: false,
   emptyText: '',
+  caption: '',
+  selectable: false,
+  defaultSelectedKeys: () => [],
+  defaultSortKey: '',
+  defaultSortOrder: 'asc',
+  stickyHeader: false,
+  loadingRows: 3,
 });
+const emit = defineEmits<Emits>();
 const size = useComponentSize(props, ['sm', 'md']);
-const { locale } = useUiloLocale();
+const { locale, localeName } = useUiloLocale();
 defineSlots<Slots>();
 
-const keyOf = (row: TableRow, index: number, rowKey?: string): string | number =>
-  rowKey && row[rowKey] !== null && row[rowKey] !== undefined ? String(row[rowKey]) : index;
+interface IndexedRow {
+  row: TableRow;
+  index: number;
+  key: string | number;
+}
+
+const keyOf = (row: TableRow, index: number, rowKey?: string): string | number => {
+  const value = rowKey ? row[rowKey] : undefined;
+  if (value === null || value === undefined) return index;
+  return typeof value === 'string' || typeof value === 'number' ? value : String(value);
+};
 
 const textOf = (value: unknown): string =>
   value === null || value === undefined || value === '' ? '—' : String(value);
+
+const innerSelectedKeys = ref<(string | number)[]>([
+  ...(props.selectedKeys ?? props.defaultSelectedKeys),
+]);
+watch(
+  () => props.selectedKeys,
+  (value) => {
+    if (value) innerSelectedKeys.value = [...value];
+  },
+  { deep: true },
+);
+
+const selectedKeys = computed<(string | number)[]>(
+  () => props.selectedKeys ?? innerSelectedKeys.value,
+);
+
+const indexedRows = computed<IndexedRow[]>(() =>
+  props.rows.map((row, index) => ({ row, index, key: keyOf(row, index, props.rowKey) })),
+);
+
+const innerSortKey = ref(props.defaultSortKey);
+const innerSortOrder = ref<TableSortOrder | null>(props.defaultSortOrder);
+watch(
+  () => props.sortKey,
+  (value) => {
+    if (value !== undefined) innerSortKey.value = value;
+  },
+);
+watch(
+  () => props.sortOrder,
+  (value) => {
+    if (value !== undefined) innerSortOrder.value = value;
+  },
+);
+
+const sortKey = computed(() => props.sortKey ?? innerSortKey.value);
+const sortOrder = computed<TableSortOrder | null>(() =>
+  props.sortOrder !== undefined ? props.sortOrder : innerSortOrder.value,
+);
+
+const isEmptyValue = (value: unknown): boolean =>
+  value === null || value === undefined || value === '';
+
+const compareValues = (a: unknown, b: unknown): number => {
+  if (typeof a === 'number' && typeof b === 'number') return a - b;
+  if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
+  return String(a).localeCompare(String(b), localeName.value, {
+    numeric: true,
+    sensitivity: 'base',
+  });
+};
+
+const sortedRows = computed<IndexedRow[]>(() => {
+  const key = sortKey.value;
+  const order = sortOrder.value;
+  const column = props.columns.find((item) => item.key === key);
+  if (!key || !order || !column?.sortable) return indexedRows.value;
+
+  const direction = order === 'asc' ? 1 : -1;
+  const compare = (left: IndexedRow, right: IndexedRow): number => {
+    const a = left.row[key];
+    const b = right.row[key];
+    if (isEmptyValue(a) || isEmptyValue(b)) {
+      return isEmptyValue(a) ? (isEmptyValue(b) ? 0 : 1) : -1;
+    }
+    return compareValues(a, b) * direction;
+  };
+  return [...indexedRows.value].sort(compare);
+});
+
+const allSelected = computed(
+  () =>
+    props.selectable &&
+    indexedRows.value.length > 0 &&
+    indexedRows.value.every((item) => selectedKeys.value.includes(item.key)),
+);
+const someSelected = computed(
+  () => props.selectable && indexedRows.value.some((item) => selectedKeys.value.includes(item.key)),
+);
+
+const isSelected = (item: IndexedRow): boolean => selectedKeys.value.includes(item.key);
+
+const rowsOfKeys = (keys: (string | number)[]): TableRow[] =>
+  indexedRows.value.filter((item) => keys.includes(item.key)).map((item) => item.row);
+
+const setSelectedKeys = (keys: (string | number)[]): void => {
+  if (props.selectedKeys === undefined) innerSelectedKeys.value = keys;
+  emit('update:selectedKeys', keys);
+  emit('selection-change', keys, rowsOfKeys(keys));
+};
+
+const toggleRow = (item: IndexedRow, checked: boolean): void => {
+  const next = checked
+    ? [...new Set([...selectedKeys.value, item.key])]
+    : selectedKeys.value.filter((key) => key !== item.key);
+  setSelectedKeys(next);
+};
+
+const toggleAll = (checked: boolean): void => {
+  const keys = indexedRows.value.map((item) => item.key);
+  const next = checked
+    ? [...new Set([...selectedKeys.value, ...keys])]
+    : selectedKeys.value.filter((key) => !keys.includes(key));
+  setSelectedKeys(next);
+};
+
+const toggleSort = (column: TableColumn): void => {
+  if (!column.sortable) return;
+  let nextOrder: TableSortOrder | null;
+  if (sortKey.value !== column.key) nextOrder = 'asc';
+  else if (sortOrder.value === 'asc') nextOrder = 'desc';
+  else if (sortOrder.value === 'desc') nextOrder = null;
+  else nextOrder = 'asc';
+
+  const nextKey = nextOrder ? column.key : '';
+  if (props.sortKey === undefined) innerSortKey.value = nextKey;
+  if (props.sortOrder === undefined) innerSortOrder.value = nextOrder;
+  emit('update:sortKey', nextKey);
+  emit('update:sortOrder', nextOrder);
+  emit('sort-change', { key: nextKey, order: nextOrder });
+};
+
+const ariaSort = (column: TableColumn): 'ascending' | 'descending' | 'none' | undefined => {
+  if (!column.sortable) return undefined;
+  if (sortKey.value !== column.key) return 'none';
+  return sortOrder.value === 'desc' ? 'descending' : 'ascending';
+};
+
+const sortIcon = (column: TableColumn): string => {
+  if (sortKey.value !== column.key) return '↕';
+  return sortOrder.value === 'desc' ? '↓' : '↑';
+};
+
+const skeletonRowCount = computed(() => Math.max(1, Math.floor(props.loadingRows)));
+const colSpan = computed(() => props.columns.length + (props.selectable ? 1 : 0));
+const wrapperStyle = computed(() =>
+  props.maxHeight === undefined
+    ? undefined
+    : { maxHeight: typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight },
+);
 </script>
 
 <template>
   <div
     class="u-table"
-    :class="[`u-table--${size}`, { 'is-striped': striped, 'is-bordered': bordered }]"
+    :class="[
+      `u-table--${size}`,
+      {
+        'is-striped': striped,
+        'is-bordered': bordered,
+        'is-sticky': stickyHeader || maxHeight !== undefined,
+      },
+    ]"
+    :style="wrapperStyle"
     v-bind="loading ? { 'aria-busy': 'true' } : {}"
   >
+    <span v-if="loading" class="u-table__status" role="status">{{ locale.common.loading }}</span>
     <table>
+      <caption v-if="caption" class="u-table__caption">
+        {{
+          caption
+        }}
+      </caption>
       <thead>
         <tr>
+          <th v-if="selectable" class="u-table__select" scope="col">
+            <UCheckbox
+              :model-value="allSelected"
+              :indeterminate="someSelected && !allSelected"
+              :disabled="loading || indexedRows.length === 0"
+              :aria-label="locale.table.selectAll"
+              @update:model-value="toggleAll"
+            />
+          </th>
           <th
             v-for="column in columns"
             :key="column.key"
             scope="col"
             :style="{ width: column.width, textAlign: column.align }"
-            :class="{ 'is-ellipsis': column.ellipsis }"
+            :class="{ 'is-ellipsis': column.ellipsis, 'is-sortable': column.sortable }"
+            :aria-sort="ariaSort(column)"
           >
-            {{ column.title }}
+            <button
+              v-if="column.sortable"
+              type="button"
+              class="u-table__sort"
+              :class="`is-align-${column.align ?? 'left'}`"
+              @click="toggleSort(column)"
+            >
+              {{ column.title }}
+              <span class="u-table__sort-icon" aria-hidden="true">{{ sortIcon(column) }}</span>
+            </button>
+            <template v-else>{{ column.title }}</template>
           </th>
         </tr>
       </thead>
       <tbody>
-        <tr v-if="loading" class="u-table__loading">
-          <td :colspan="columns.length">
-            <span class="u-table__spinner" role="status" />
-          </td>
-        </tr>
-        <tr v-else-if="rows.length === 0" class="u-table__empty">
-          <td :colspan="columns.length">
+        <template v-if="loading">
+          <tr
+            v-for="rowIndex in skeletonRowCount"
+            :key="`skeleton-${rowIndex}`"
+            class="u-table__skeleton"
+            aria-hidden="true"
+          >
+            <td v-if="selectable" class="u-table__select">
+              <span class="u-table__skeleton-bar u-table__skeleton-bar--select" />
+            </td>
+            <td v-for="(column, columnIndex) in columns" :key="column.key">
+              <span
+                class="u-table__skeleton-bar"
+                :style="{ width: `${60 + (columnIndex % 3) * 12}%` }"
+              />
+            </td>
+          </tr>
+        </template>
+        <tr v-else-if="indexedRows.length === 0" class="u-table__empty">
+          <td :colspan="colSpan">
             <slot name="empty">{{ emptyText || locale.common.empty }}</slot>
           </td>
         </tr>
         <template v-else>
-          <tr v-for="(row, index) in rows" :key="keyOf(row, index, rowKey)">
+          <tr
+            v-for="item in sortedRows"
+            :key="item.key"
+            :class="{ 'is-selected': selectable && isSelected(item) }"
+          >
+            <td v-if="selectable" class="u-table__select">
+              <UCheckbox
+                :model-value="isSelected(item)"
+                :aria-label="`${locale.table.selectRow} ${item.index + 1}`"
+                @update:model-value="(checked) => toggleRow(item, checked)"
+              />
+            </td>
             <td
               v-for="column in columns"
               :key="column.key"
               :style="{ textAlign: column.align }"
               :class="{ 'is-ellipsis': column.ellipsis }"
             >
-              <slot name="cell" :row="row" :column="column" :value="row[column.key]" :index="index">
-                {{ textOf(row[column.key]) }}
+              <slot
+                name="cell"
+                :row="item.row"
+                :column="column"
+                :value="item.row[column.key]"
+                :index="item.index"
+              >
+                {{ textOf(item.row[column.key]) }}
               </slot>
             </td>
           </tr>
@@ -149,12 +456,17 @@ const textOf = (value: unknown): string =>
 
 <style scoped>
 .u-table {
+  position: relative;
   width: 100%;
   overflow-x: auto;
   border-radius: var(--uilo-radius-md);
   font-family: var(--uilo-font-sans);
   font-size: var(--uilo-font-size-13);
   color: var(--uilo-color-text-primary);
+}
+
+.u-table.is-sticky {
+  overflow: auto;
 }
 
 .u-table table {
@@ -179,12 +491,26 @@ const textOf = (value: unknown): string =>
   white-space: nowrap;
 }
 
+.u-table.is-sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
 .u-table tbody tr + tr td {
   border-top: 1px solid var(--uilo-color-border-subtle);
 }
 
 .u-table.is-striped :where(tbody tr:nth-child(even) td) {
   background: var(--uilo-color-bg-subtle);
+}
+
+.u-table tbody tr:hover :where(td) {
+  background: var(--uilo-color-bg-subtle);
+}
+
+.u-table tbody tr.is-selected :where(td) {
+  background: var(--uilo-color-action-subtle);
 }
 
 .u-table.is-bordered {
@@ -210,36 +536,100 @@ const textOf = (value: unknown): string =>
   white-space: nowrap;
 }
 
+.u-table__caption {
+  padding-bottom: var(--uilo-space-2);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+  text-align: left;
+}
+
+.u-table__sort {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: var(--uilo-space-1);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.u-table__sort.is-align-center {
+  justify-content: center;
+}
+
+.u-table__sort.is-align-right {
+  justify-content: flex-end;
+}
+
+.u-table__sort:hover,
+.u-table__sort:focus-visible {
+  color: var(--uilo-color-text-primary);
+}
+
+.u-table__sort:focus-visible {
+  outline: 2px solid var(--uilo-color-action-primary);
+  outline-offset: 2px;
+}
+
+.u-table__sort-icon {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.u-table__select {
+  width: 44px;
+  text-align: center;
+}
+
+.u-table__select :deep(.u-checkbox) {
+  min-height: 0;
+}
+
+.u-table__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .u-table__empty td {
   padding: var(--uilo-space-8);
   color: var(--uilo-color-text-muted);
   text-align: center;
 }
 
-.u-table__loading td {
-  padding: var(--uilo-space-8);
-  text-align: center;
+.u-table__skeleton-bar {
+  display: block;
+  height: 12px;
+  background: var(--uilo-color-bg-subtle);
+  border-radius: var(--uilo-radius-sm);
+  animation: u-table-pulse 1.4s ease-in-out infinite;
 }
 
-.u-table__spinner {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--uilo-color-border-default);
-  border-top-color: var(--uilo-color-action-primary);
-  border-radius: var(--uilo-radius-full);
-  animation: u-table-spin 0.8s linear infinite;
+.u-table__skeleton-bar--select {
+  width: 16px;
+  height: 16px;
+  margin: 0 auto;
 }
 
-@keyframes u-table-spin {
-  to {
-    transform: rotate(360deg);
+@keyframes u-table-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .u-table__spinner {
-    animation-duration: 2.4s;
+  .u-table__skeleton-bar {
+    animation: none;
   }
 }
 

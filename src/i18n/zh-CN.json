@@ -1,4 +1,9 @@
 {
   "meta.title": "数据表格",
-  "meta.description": "轻量数据表格，支持列宽、对齐、省略、斑马纹、加载与空状态。"
+  "meta.description": "轻量数据表格，支持列宽、对齐、省略、排序、行选择、固定表头、加载骨架、空状态与自定义单元格。",
+  "examples.BasicDemo": "基础用法",
+  "examples.SortDemo": "排序",
+  "examples.SelectionDemo": "行选择",
+  "examples.StickyDemo": "固定表头",
+  "examples.StatesDemo": "加载与空态"
 }

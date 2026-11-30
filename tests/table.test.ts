@@ -58,4 +58,87 @@ describe('UTable', () => {
       expect.arrayContaining(['is-striped', 'is-bordered', 'u-table--sm']),
     );
   });
+
+  it('点击表头按升序、降序、取消循环排序', async () => {
+    const sortColumns = [
+      { key: 'name', title: '应用', sortable: true },
+      { key: 'count', title: '数量', sortable: true },
+    ];
+    const sortRows = [
+      { id: 1, name: 'b', count: 2 },
+      { id: 2, name: 'a', count: 10 },
+    ];
+    const wrapper = mount(UTable, {
+      props: { columns: sortColumns, rows: sortRows, rowKey: 'id' },
+    });
+
+    const button = () => wrapper.findAll('th')[1].find('button');
+    await button().trigger('click');
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['b2', 'a10']);
+    expect(wrapper.findAll('th')[1].attributes('aria-sort')).toBe('ascending');
+
+    await button().trigger('click');
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['a10', 'b2']);
+    expect(wrapper.findAll('th')[1].attributes('aria-sort')).toBe('descending');
+
+    await button().trigger('click');
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['b2', 'a10']);
+    expect(wrapper.findAll('th')[1].attributes('aria-sort')).toBe('none');
+    expect(wrapper.emitted('sort-change')?.[2]).toEqual([{ key: '', order: null }]);
+  });
+
+  it('默认排序与受控排序字段', () => {
+    const sortColumns = [
+      { key: 'name', title: '应用', sortable: true },
+      { key: 'count', title: '数量', sortable: true },
+    ];
+    const wrapper = mount(UTable, {
+      props: {
+        columns: sortColumns,
+        rows: [
+          { name: 'b', count: 2 },
+          { name: 'a', count: 10 },
+        ],
+        defaultSortKey: 'count',
+        defaultSortOrder: 'desc',
+      },
+    });
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['a10', 'b2']);
+  });
+
+  it('选择行与全选发出选中 key 与行数据', async () => {
+    const wrapper = mount(UTable, {
+      props: { columns, rows, rowKey: 'id', selectable: true },
+    });
+
+    const inputs = () => wrapper.findAll('input[type="checkbox"]');
+    await inputs()[1].setValue(true);
+    expect(wrapper.emitted('update:selectedKeys')?.[0]).toEqual([[1]]);
+    expect(wrapper.emitted('selection-change')?.[0]).toEqual([[1], [rows[0]]]);
+
+    await inputs()[0].setValue(true);
+    expect(wrapper.emitted('update:selectedKeys')?.at(-1)).toEqual([[1, 2]]);
+    expect(wrapper.emitted('selection-change')?.at(-1)).toEqual([[1, 2], rows]);
+  });
+
+  it('固定表头、加载骨架与空态跨列', () => {
+    const loading = mount(UTable, {
+      props: {
+        columns,
+        rows,
+        loading: true,
+        loadingRows: 2,
+        stickyHeader: true,
+        maxHeight: 200,
+        selectable: true,
+      },
+    });
+    expect(loading.find('.u-table').classes()).toContain('is-sticky');
+    expect(loading.find('.u-table').attributes('style')).toContain('max-height: 200px');
+    expect(loading.findAll('.u-table__skeleton')).toHaveLength(2);
+    expect(loading.find('.u-table__status').text()).toBe('加载中…');
+
+    const empty = mount(UTable, { props: { columns, rows: [], selectable: true } });
+    expect(empty.find('.u-table__empty td').attributes('colspan')).toBe('3');
+  });
 });
