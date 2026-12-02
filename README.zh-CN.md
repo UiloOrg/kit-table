@@ -344,27 +344,27 @@ const rows: TableRow[] = [
 
 ### 属性
 
-| 属性                   | 类型                     | 默认值                        | 说明                           |
-| ---------------------- | ------------------------ | ----------------------------- | ------------------------------ |
-| `columns`              | `TableColumn[]`          | `—`                           | 列定义。                       |
-| `rows`                 | `TableRow[]`             | `—`                           | 行数据。                       |
-| `rowKey?`              | `string`                 | `—`                           | 行唯一字段，未设置时使用索引。 |
-| `size?`                | `'sm' \| 'md'`           | `'md'`                        | 尺寸。                         |
-| `striped?`             | `boolean`                | `false`                       | 斑马纹。                       |
-| `bordered?`            | `boolean`                | `false`                       | 显示外边框。                   |
-| `loading?`             | `boolean`                | `false`                       | 加载中。                       |
-| `emptyText?`           | `string`                 | `内置“暂无数据”（随 locale）` | 空数据文案。                   |
-| `caption?`             | `string`                 | `—`                           | 表格说明。                     |
-| `selectable?`          | `boolean`                | `false`                       | 显示选择列。                   |
-| `selectedKeys?`        | `(string \| number)[]`   | `—`                           | 已选行 key。                   |
-| `defaultSelectedKeys?` | `(string \| number)[]`   | `—`                           | 默认已选行 key。               |
-| `sortKey?`             | `string`                 | `—`                           | 排序字段；传入时受控。         |
-| `sortOrder?`           | `TableSortOrder \| null` | `—`                           | 排序方向；传入时受控。         |
-| `defaultSortKey?`      | `string`                 | `—`                           | 默认排序字段。                 |
-| `defaultSortOrder?`    | `TableSortOrder`         | `'asc'`                       | 默认排序方向。                 |
-| `stickyHeader?`        | `boolean`                | `false`                       | 固定表头。                     |
-| `maxHeight?`           | `string \| number`       | `—`                           | 最大高度，超出后纵向滚动。     |
-| `loadingRows?`         | `number`                 | `3`                           | 加载骨架行数。                 |
+| 属性                   | 类型                     | 默认值  | 说明                           |
+| ---------------------- | ------------------------ | ------- | ------------------------------ |
+| `columns`              | `TableColumn[]`          | `—`     | 列定义。                       |
+| `rows`                 | `TableRow[]`             | `—`     | 行数据。                       |
+| `rowKey?`              | `string`                 | `''`    | 行唯一字段，未设置时使用索引。 |
+| `size?`                | `'sm' \| 'md'`           | `'md'`  | 尺寸。                         |
+| `striped?`             | `boolean`                | `false` | 斑马纹。                       |
+| `bordered?`            | `boolean`                | `false` | 显示外边框。                   |
+| `loading?`             | `boolean`                | `false` | 加载中。                       |
+| `emptyText?`           | `string`                 | `''`    | 空数据文案。                   |
+| `caption?`             | `string`                 | `''`    | 表格说明。                     |
+| `selectable?`          | `boolean`                | `false` | 显示选择列。                   |
+| `selectedKeys?`        | `(string \| number)[]`   | `—`     | 已选行 key。                   |
+| `defaultSelectedKeys?` | `(string \| number)[]`   | `[]`    | 默认已选行 key。               |
+| `sortKey?`             | `string`                 | `—`     | 排序字段；传入时受控。         |
+| `sortOrder?`           | `TableSortOrder \| null` | `—`     | 排序方向；传入时受控。         |
+| `defaultSortKey?`      | `string`                 | `''`    | 默认排序字段。                 |
+| `defaultSortOrder?`    | `TableSortOrder`         | `'asc'` | 默认排序方向。                 |
+| `stickyHeader?`        | `boolean`                | `false` | 固定表头。                     |
+| `maxHeight?`           | `string \| number`       | `—`     | 最大高度，超出后纵向滚动。     |
+| `loadingRows?`         | `number`                 | `3`     | 加载骨架行数。                 |
 
 ### 事件
 

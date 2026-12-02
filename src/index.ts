@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UTable } from './UTable.vue';
 export type {
   Emits as TableEmits,

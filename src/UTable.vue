@@ -162,10 +162,10 @@ export interface Slots {
 
 <script setup lang="ts">
 import { UCheckbox } from '@uilo/kit-checkbox';
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { computed, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   rowKey: '',
   striped: false,
   bordered: false,
@@ -180,7 +180,8 @@ const props = withDefaults(defineProps<Props>(), {
   loadingRows: 3,
 });
 const emit = defineEmits<Emits>();
-const size = useComponentSize(props, ['sm', 'md']);
+const props = useComponentProps('UTable', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md'], 'UTable');
 const { locale, localeName } = useUiloLocale();
 defineSlots<Slots>();
 
@@ -210,7 +211,7 @@ watch(
   { deep: true },
 );
 
-const selectedKeys = computed<(string | number)[]>(
+const resolvedSelectedKeys = computed<(string | number)[]>(
   () => props.selectedKeys ?? innerSelectedKeys.value,
 );
 
@@ -233,8 +234,8 @@ watch(
   },
 );
 
-const sortKey = computed(() => props.sortKey ?? innerSortKey.value);
-const sortOrder = computed<TableSortOrder | null>(() =>
+const resolvedSortKey = computed(() => props.sortKey ?? innerSortKey.value);
+const resolvedSortOrder = computed<TableSortOrder | null>(() =>
   props.sortOrder !== undefined ? props.sortOrder : innerSortOrder.value,
 );
 
@@ -251,8 +252,8 @@ const compareValues = (a: unknown, b: unknown): number => {
 };
 
 const sortedRows = computed<IndexedRow[]>(() => {
-  const key = sortKey.value;
-  const order = sortOrder.value;
+  const key = resolvedSortKey.value;
+  const order = resolvedSortOrder.value;
   const column = props.columns.find((item) => item.key === key);
   if (!key || !order || !column?.sortable) return indexedRows.value;
 
@@ -272,13 +273,15 @@ const allSelected = computed(
   () =>
     props.selectable &&
     indexedRows.value.length > 0 &&
-    indexedRows.value.every((item) => selectedKeys.value.includes(item.key)),
+    indexedRows.value.every((item) => resolvedSelectedKeys.value.includes(item.key)),
 );
 const someSelected = computed(
-  () => props.selectable && indexedRows.value.some((item) => selectedKeys.value.includes(item.key)),
+  () =>
+    props.selectable &&
+    indexedRows.value.some((item) => resolvedSelectedKeys.value.includes(item.key)),
 );
 
-const isSelected = (item: IndexedRow): boolean => selectedKeys.value.includes(item.key);
+const isSelected = (item: IndexedRow): boolean => resolvedSelectedKeys.value.includes(item.key);
 
 const rowsOfKeys = (keys: (string | number)[]): TableRow[] =>
   indexedRows.value.filter((item) => keys.includes(item.key)).map((item) => item.row);
@@ -291,25 +294,25 @@ const setSelectedKeys = (keys: (string | number)[]): void => {
 
 const toggleRow = (item: IndexedRow, checked: boolean): void => {
   const next = checked
-    ? [...new Set([...selectedKeys.value, item.key])]
-    : selectedKeys.value.filter((key) => key !== item.key);
+    ? [...new Set([...resolvedSelectedKeys.value, item.key])]
+    : resolvedSelectedKeys.value.filter((key) => key !== item.key);
   setSelectedKeys(next);
 };
 
 const toggleAll = (checked: boolean): void => {
   const keys = indexedRows.value.map((item) => item.key);
   const next = checked
-    ? [...new Set([...selectedKeys.value, ...keys])]
-    : selectedKeys.value.filter((key) => !keys.includes(key));
+    ? [...new Set([...resolvedSelectedKeys.value, ...keys])]
+    : resolvedSelectedKeys.value.filter((key) => !keys.includes(key));
   setSelectedKeys(next);
 };
 
 const toggleSort = (column: TableColumn): void => {
   if (!column.sortable) return;
   let nextOrder: TableSortOrder | null;
-  if (sortKey.value !== column.key) nextOrder = 'asc';
-  else if (sortOrder.value === 'asc') nextOrder = 'desc';
-  else if (sortOrder.value === 'desc') nextOrder = null;
+  if (resolvedSortKey.value !== column.key) nextOrder = 'asc';
+  else if (resolvedSortOrder.value === 'asc') nextOrder = 'desc';
+  else if (resolvedSortOrder.value === 'desc') nextOrder = null;
   else nextOrder = 'asc';
 
   const nextKey = nextOrder ? column.key : '';
@@ -322,13 +325,13 @@ const toggleSort = (column: TableColumn): void => {
 
 const ariaSort = (column: TableColumn): 'ascending' | 'descending' | 'none' | undefined => {
   if (!column.sortable) return undefined;
-  if (sortKey.value !== column.key) return 'none';
-  return sortOrder.value === 'desc' ? 'descending' : 'ascending';
+  if (resolvedSortKey.value !== column.key) return 'none';
+  return resolvedSortOrder.value === 'desc' ? 'descending' : 'ascending';
 };
 
 const sortIcon = (column: TableColumn): string => {
-  if (sortKey.value !== column.key) return '↕';
-  return sortOrder.value === 'desc' ? '↓' : '↑';
+  if (resolvedSortKey.value !== column.key) return '↕';
+  return resolvedSortOrder.value === 'desc' ? '↓' : '↑';
 };
 
 const skeletonRowCount = computed(() => Math.max(1, Math.floor(props.loadingRows)));
@@ -344,7 +347,7 @@ const wrapperStyle = computed(() =>
   <div
     class="u-table"
     :class="[
-      `u-table--${size}`,
+      `u-table--${resolvedSize}`,
       {
         'is-striped': striped,
         'is-bordered': bordered,

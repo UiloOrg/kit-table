@@ -344,27 +344,27 @@ const rows: TableRow[] = [
 
 ### Props
 
-| Prop                   | Type                     | Default                             | Description                                 |
-| ---------------------- | ------------------------ | ----------------------------------- | ------------------------------------------- |
-| `columns`              | `TableColumn[]`          | `—`                                 | Column definitions.                         |
-| `rows`                 | `TableRow[]`             | `—`                                 | Row data.                                   |
-| `rowKey?`              | `string`                 | `—`                                 | Row key field; falls back to the row index. |
-| `size?`                | `'sm' \| 'md'`           | `'md'`                              | Control size.                               |
-| `striped?`             | `boolean`                | `false`                             | Alternate row background.                   |
-| `bordered?`            | `boolean`                | `false`                             | Show outer borders.                         |
-| `loading?`             | `boolean`                | `false`                             | Whether data is loading.                    |
-| `emptyText?`           | `string`                 | `Built-in "No data" (locale-aware)` | Text shown when there are no rows.          |
-| `caption?`             | `string`                 | `—`                                 | Table caption.                              |
-| `selectable?`          | `boolean`                | `false`                             | Show a selection column.                    |
-| `selectedKeys?`        | `(string \| number)[]`   | `—`                                 | Selected row keys; controlled.              |
-| `defaultSelectedKeys?` | `(string \| number)[]`   | `—`                                 | Default selected row keys; uncontrolled.    |
-| `sortKey?`             | `string`                 | `—`                                 | Sort key; controlled when provided.         |
-| `sortOrder?`           | `TableSortOrder \| null` | `—`                                 | Sort order; controlled when provided.       |
-| `defaultSortKey?`      | `string`                 | `—`                                 | Default sort key.                           |
-| `defaultSortOrder?`    | `TableSortOrder`         | `'asc'`                             | Default sort order.                         |
-| `stickyHeader?`        | `boolean`                | `false`                             | Keep the header visible while scrolling.    |
-| `maxHeight?`           | `string \| number`       | `—`                                 | Maximum height before vertical scrolling.   |
-| `loadingRows?`         | `number`                 | `3`                                 | Number of skeleton rows while loading.      |
+| Prop                   | Type                     | Default | Description                                 |
+| ---------------------- | ------------------------ | ------- | ------------------------------------------- |
+| `columns`              | `TableColumn[]`          | `—`     | Column definitions.                         |
+| `rows`                 | `TableRow[]`             | `—`     | Row data.                                   |
+| `rowKey?`              | `string`                 | `''`    | Row key field; falls back to the row index. |
+| `size?`                | `'sm' \| 'md'`           | `'md'`  | Control size.                               |
+| `striped?`             | `boolean`                | `false` | Alternate row background.                   |
+| `bordered?`            | `boolean`                | `false` | Show outer borders.                         |
+| `loading?`             | `boolean`                | `false` | Whether data is loading.                    |
+| `emptyText?`           | `string`                 | `''`    | Text shown when there are no rows.          |
+| `caption?`             | `string`                 | `''`    | Table caption.                              |
+| `selectable?`          | `boolean`                | `false` | Show a selection column.                    |
+| `selectedKeys?`        | `(string \| number)[]`   | `—`     | Selected row keys; controlled.              |
+| `defaultSelectedKeys?` | `(string \| number)[]`   | `[]`    | Default selected row keys; uncontrolled.    |
+| `sortKey?`             | `string`                 | `—`     | Sort key; controlled when provided.         |
+| `sortOrder?`           | `TableSortOrder \| null` | `—`     | Sort order; controlled when provided.       |
+| `defaultSortKey?`      | `string`                 | `''`    | Default sort key.                           |
+| `defaultSortOrder?`    | `TableSortOrder`         | `'asc'` | Default sort order.                         |
+| `stickyHeader?`        | `boolean`                | `false` | Keep the header visible while scrolling.    |
+| `maxHeight?`           | `string \| number`       | `—`     | Maximum height before vertical scrolling.   |
+| `loadingRows?`         | `number`                 | `3`     | Number of skeleton rows while loading.      |
 
 ### Events
 
