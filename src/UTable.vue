@@ -437,6 +437,7 @@ const wrapperStyle = computed(() =>
             <td
               v-for="column in columns"
               :key="column.key"
+              :data-label="column.title"
               :style="{ textAlign: column.align }"
               :class="{ 'is-ellipsis': column.ellipsis }"
             >
@@ -640,6 +641,54 @@ const wrapperStyle = computed(() =>
   .u-table th,
   .u-table td {
     padding: var(--uilo-space-2);
+  }
+}
+
+/* 手机触屏：表格自动卡片化，避免横向滚动丢失列信息 */
+@media (pointer: coarse) and (width < 640px) {
+  .u-table {
+    overflow-x: visible;
+  }
+
+  .u-table thead {
+    display: none;
+  }
+
+  .u-table tbody,
+  .u-table tbody tr {
+    display: block;
+  }
+
+  .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) {
+    margin-bottom: var(--uilo-space-3);
+    padding: var(--uilo-space-2) var(--uilo-space-3);
+    border: 1px solid var(--uilo-color-border-default);
+    border-radius: var(--uilo-radius-md);
+    background: var(--uilo-color-bg-surface);
+  }
+
+  .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uilo-space-3);
+    min-height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
+    padding: var(--uilo-space-1) 0;
+    border: 0;
+  }
+
+  .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) td::before {
+    flex: none;
+    color: var(--uilo-color-text-muted);
+    content: attr(data-label);
+  }
+
+  .u-table td.u-table__select {
+    justify-content: flex-start;
+  }
+
+  .u-table td.u-table__select::before {
+    content: '';
   }
 }
 </style>
