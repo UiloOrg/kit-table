@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: 'App', width: '40%' },
-  { key: 'version', title: 'Version', width: '120px' },
-  { key: 'status', title: 'Status', width: '120px' },
+  { key: 'version', title: 'Version', width: px(120) },
+  { key: 'status', title: 'Status', width: px(120) },
   { key: 'updatedAt', title: 'Updated', align: 'right', ellipsis: true },
 ];
 

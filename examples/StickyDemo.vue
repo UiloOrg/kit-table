@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '32%' },
-  { key: 'version', title: '版本', width: '100px' },
-  { key: 'downloads', title: '下载量', width: '100px', align: 'right' },
-  { key: 'updatedAt', title: '最近更新', width: '140px' },
-  { key: 'status', title: '状态', width: '100px' },
+  { key: 'version', title: '版本', width: px(100) },
+  { key: 'downloads', title: '下载量', width: px(100), align: 'right' },
+  { key: 'updatedAt', title: '最近更新', width: px(140) },
+  { key: 'status', title: '状态', width: px(100) },
 ];
 
 const rows: TableRow[] = Array.from({ length: 12 }, (_, index) => ({

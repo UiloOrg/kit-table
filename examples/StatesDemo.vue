@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { px } from '@uilo/kit-unit';
+
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '40%' },
-  { key: 'version', title: '版本', width: '110px' },
-  { key: 'updatedAt', title: '最近更新', width: '150px' },
+  { key: 'version', title: '版本', width: px(110) },
+  { key: 'updatedAt', title: '最近更新', width: px(150) },
 ];
 
 const rows: TableRow[] = [

@@ -30,13 +30,14 @@ import { UTable } from '@uilo/kit-table';
 ```vue
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '40%' },
-  { key: 'version', title: '版本', width: '120px' },
-  { key: 'status', title: '状态', width: '120px' },
+  { key: 'version', title: '版本', width: px(120) },
+  { key: 'status', title: '状态', width: px(120) },
   { key: 'updatedAt', title: '更新时间', align: 'right', ellipsis: true },
 ];
 
@@ -71,15 +72,16 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 ```vue
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 import { computed, ref } from 'vue';
 
 import { UTable, type TableColumn, type TableRow, type TableSortChange } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '34%', sortable: true },
-  { key: 'downloads', title: '下载量', width: '120px', align: 'right', sortable: true },
-  { key: 'updatedAt', title: '最近更新', width: '150px', sortable: true },
-  { key: 'status', title: '状态', width: '110px' },
+  { key: 'downloads', title: '下载量', width: px(120), align: 'right', sortable: true },
+  { key: 'updatedAt', title: '最近更新', width: px(150), sortable: true },
+  { key: 'status', title: '状态', width: px(110) },
 ];
 
 const rows: TableRow[] = [
@@ -140,14 +142,15 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 ```vue
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 import { computed, ref } from 'vue';
 
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '40%' },
-  { key: 'version', title: '版本', width: '110px' },
-  { key: 'status', title: '状态', width: '110px' },
+  { key: 'version', title: '版本', width: px(110) },
+  { key: 'status', title: '状态', width: px(110) },
 ];
 
 const rows: TableRow[] = [
@@ -208,15 +211,16 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 ```vue
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '32%' },
-  { key: 'version', title: '版本', width: '100px' },
-  { key: 'downloads', title: '下载量', width: '100px', align: 'right' },
-  { key: 'updatedAt', title: '最近更新', width: '140px' },
-  { key: 'status', title: '状态', width: '100px' },
+  { key: 'version', title: '版本', width: px(100) },
+  { key: 'downloads', title: '下载量', width: px(100), align: 'right' },
+  { key: 'updatedAt', title: '最近更新', width: px(140) },
+  { key: 'status', title: '状态', width: px(100) },
 ];
 
 const rows: TableRow[] = Array.from({ length: 12 }, (_, index) => ({
@@ -270,12 +274,14 @@ const labelOf = (value: unknown) => (value === 'running' ? '运行中' : '已停
 
 ```vue
 <script setup lang="ts">
+import { px } from '@uilo/kit-unit';
+
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '40%' },
-  { key: 'version', title: '版本', width: '110px' },
-  { key: 'updatedAt', title: '最近更新', width: '150px' },
+  { key: 'version', title: '版本', width: px(110) },
+  { key: 'updatedAt', title: '最近更新', width: px(150) },
 ];
 
 const rows: TableRow[] = [

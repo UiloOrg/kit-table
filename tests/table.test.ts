@@ -134,7 +134,9 @@ describe('UTable', () => {
       },
     });
     expect(loading.find('.u-table').classes()).toContain('is-sticky');
-    expect(loading.find('.u-table').attributes('style')).toContain('max-height: 200px');
+    expect(loading.find('.u-table').attributes('style')).toContain(
+      'max-height: calc(200 * var(--uilo-unit))',
+    );
     expect(loading.findAll('.u-table__skeleton')).toHaveLength(2);
     expect(loading.find('.u-table__status').text()).toBe('加载中…');
 

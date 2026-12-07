@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 import { computed, ref } from 'vue';
 
 import { UTable, type TableColumn, type TableRow } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: 'App', width: '40%' },
-  { key: 'version', title: 'Version', width: '110px' },
-  { key: 'status', title: 'Status', width: '110px' },
+  { key: 'version', title: 'Version', width: px(110) },
+  { key: 'status', title: 'Status', width: px(110) },
 ];
 
 const rows: TableRow[] = [

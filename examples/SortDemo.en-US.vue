@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 import { computed, ref } from 'vue';
 
 import { UTable, type TableColumn, type TableRow, type TableSortChange } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: 'App', width: '34%', sortable: true },
-  { key: 'downloads', title: 'Downloads', width: '120px', align: 'right', sortable: true },
-  { key: 'updatedAt', title: 'Updated', width: '150px', sortable: true },
-  { key: 'status', title: 'Status', width: '110px' },
+  { key: 'downloads', title: 'Downloads', width: px(120), align: 'right', sortable: true },
+  { key: 'updatedAt', title: 'Updated', width: px(150), sortable: true },
+  { key: 'status', title: 'Status', width: px(110) },
 ];
 
 const rows: TableRow[] = [

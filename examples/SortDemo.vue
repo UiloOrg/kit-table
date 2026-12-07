@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { UBadge } from '@uilo/kit-badge';
+import { px } from '@uilo/kit-unit';
 import { computed, ref } from 'vue';
 
 import { UTable, type TableColumn, type TableRow, type TableSortChange } from '@uilo/kit-table';
 
 const columns: TableColumn[] = [
   { key: 'name', title: '应用', width: '34%', sortable: true },
-  { key: 'downloads', title: '下载量', width: '120px', align: 'right', sortable: true },
-  { key: 'updatedAt', title: '最近更新', width: '150px', sortable: true },
-  { key: 'status', title: '状态', width: '110px' },
+  { key: 'downloads', title: '下载量', width: px(120), align: 'right', sortable: true },
+  { key: 'updatedAt', title: '最近更新', width: px(150), sortable: true },
+  { key: 'status', title: '状态', width: px(110) },
 ];
 
 const rows: TableRow[] = [

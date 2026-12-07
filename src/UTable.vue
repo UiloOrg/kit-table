@@ -339,7 +339,12 @@ const colSpan = computed(() => props.columns.length + (props.selectable ? 1 : 0)
 const wrapperStyle = computed(() =>
   props.maxHeight === undefined
     ? undefined
-    : { maxHeight: typeof props.maxHeight === 'number' ? `${props.maxHeight}px` : props.maxHeight },
+    : {
+        maxHeight:
+          typeof props.maxHeight === 'number'
+            ? `calc(${props.maxHeight} * var(--uilo-unit))`
+            : props.maxHeight,
+      },
 );
 </script>
 
@@ -502,7 +507,7 @@ const wrapperStyle = computed(() =>
 }
 
 .u-table tbody tr + tr td {
-  border-top: 1px solid var(--uilo-color-border-subtle);
+  border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
 }
 
 .u-table.is-striped :where(tbody tr:nth-child(even) td) {
@@ -518,12 +523,12 @@ const wrapperStyle = computed(() =>
 }
 
 .u-table.is-bordered {
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-table.is-bordered th,
 .u-table.is-bordered td {
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
 }
 
 .u-table--sm th,
@@ -534,7 +539,7 @@ const wrapperStyle = computed(() =>
 
 .u-table td.is-ellipsis,
 .u-table th.is-ellipsis {
-  max-width: 220px;
+  max-width: var(--uilo-size-220);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -574,8 +579,8 @@ const wrapperStyle = computed(() =>
 }
 
 .u-table__sort:focus-visible {
-  outline: 2px solid var(--uilo-color-action-primary);
-  outline-offset: 2px;
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-table__sort-icon {
@@ -584,7 +589,7 @@ const wrapperStyle = computed(() =>
 }
 
 .u-table__select {
-  width: 44px;
+  width: var(--uilo-size-44);
   text-align: center;
 }
 
@@ -594,8 +599,8 @@ const wrapperStyle = computed(() =>
 
 .u-table__status {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--uilo-size-1);
+  height: var(--uilo-size-1);
   overflow: hidden;
   clip-path: inset(50%);
 }
@@ -608,15 +613,15 @@ const wrapperStyle = computed(() =>
 
 .u-table__skeleton-bar {
   display: block;
-  height: 12px;
+  height: var(--uilo-size-12);
   background: var(--uilo-color-bg-subtle);
   border-radius: var(--uilo-radius-sm);
   animation: u-table-pulse 1.4s ease-in-out infinite;
 }
 
 .u-table__skeleton-bar--select {
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
   margin: 0 auto;
 }
 
@@ -662,7 +667,7 @@ const wrapperStyle = computed(() =>
   .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) {
     margin-bottom: var(--uilo-space-3);
     padding: var(--uilo-space-2) var(--uilo-space-3);
-    border: 1px solid var(--uilo-color-border-default);
+    border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
     border-radius: var(--uilo-radius-md);
     background: var(--uilo-color-bg-surface);
   }
