@@ -167,13 +167,18 @@ import { computed, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
   rowKey: '',
+  size: 'md',
   striped: false,
   bordered: false,
   loading: false,
   emptyText: '',
   caption: '',
   selectable: false,
+  selectedKeys: undefined,
   defaultSelectedKeys: () => [],
+  sortKey: undefined,
+  sortOrder: undefined,
+  maxHeight: undefined,
   defaultSortKey: '',
   defaultSortOrder: 'asc',
   stickyHeader: false,
@@ -334,6 +339,7 @@ const sortIcon = (column: TableColumn): string => {
   return resolvedSortOrder.value === 'desc' ? '↓' : '↑';
 };
 
+const sortableColumns = computed(() => props.columns.filter((column) => column.sortable));
 const skeletonRowCount = computed(() => Math.max(1, Math.floor(props.loadingRows)));
 const colSpan = computed(() => props.columns.length + (props.selectable ? 1 : 0));
 const wrapperStyle = computed(() =>
@@ -363,15 +369,29 @@ const wrapperStyle = computed(() =>
     v-bind="loading ? { 'aria-busy': 'true' } : {}"
   >
     <span v-if="loading" class="u-table__status" role="status">{{ locale.common.loading }}</span>
-    <table>
+    <div class="u-table__sortbar" role="group" :aria-label="locale.table.sort">
+      <button
+        v-for="column in sortableColumns"
+        :key="column.key"
+        type="button"
+        class="u-table__sortbar-item"
+        :class="{ 'is-active': resolvedSortKey === column.key }"
+        :aria-pressed="resolvedSortKey === column.key"
+        @click="toggleSort(column)"
+      >
+        {{ column.title }}
+        <span aria-hidden="true">{{ sortIcon(column) }}</span>
+      </button>
+    </div>
+    <table role="table">
       <caption v-if="caption" class="u-table__caption">
         {{
           caption
         }}
       </caption>
-      <thead>
-        <tr>
-          <th v-if="selectable" class="u-table__select" scope="col">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th v-if="selectable" class="u-table__select" scope="col" role="columnheader">
             <UCheckbox
               :model-value="allSelected"
               :indeterminate="someSelected && !allSelected"
@@ -382,8 +402,10 @@ const wrapperStyle = computed(() =>
           </th>
           <th
             v-for="column in columns"
+            :id="`u-table-col-${column.key}`"
             :key="column.key"
             scope="col"
+            role="columnheader"
             :style="{ width: column.width, textAlign: column.align }"
             :class="{ 'is-ellipsis': column.ellipsis, 'is-sortable': column.sortable }"
             :aria-sort="ariaSort(column)"
@@ -402,18 +424,19 @@ const wrapperStyle = computed(() =>
           </th>
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         <template v-if="loading">
           <tr
             v-for="rowIndex in skeletonRowCount"
             :key="`skeleton-${rowIndex}`"
             class="u-table__skeleton"
+            role="row"
             aria-hidden="true"
           >
-            <td v-if="selectable" class="u-table__select">
+            <td v-if="selectable" class="u-table__select" role="cell">
               <span class="u-table__skeleton-bar u-table__skeleton-bar--select" />
             </td>
-            <td v-for="(column, columnIndex) in columns" :key="column.key">
+            <td v-for="(column, columnIndex) in columns" :key="column.key" role="cell">
               <span
                 class="u-table__skeleton-bar"
                 :style="{ width: `${60 + (columnIndex % 3) * 12}%` }"
@@ -421,8 +444,8 @@ const wrapperStyle = computed(() =>
             </td>
           </tr>
         </template>
-        <tr v-else-if="indexedRows.length === 0" class="u-table__empty">
-          <td :colspan="colSpan">
+        <tr v-else-if="indexedRows.length === 0" class="u-table__empty" role="row">
+          <td :colspan="colSpan" role="cell">
             <slot name="empty">{{ emptyText || locale.common.empty }}</slot>
           </td>
         </tr>
@@ -430,9 +453,10 @@ const wrapperStyle = computed(() =>
           <tr
             v-for="item in sortedRows"
             :key="item.key"
+            role="row"
             :class="{ 'is-selected': selectable && isSelected(item) }"
           >
-            <td v-if="selectable" class="u-table__select">
+            <td v-if="selectable" class="u-table__select" role="cell">
               <UCheckbox
                 :model-value="isSelected(item)"
                 :aria-label="`${locale.table.selectRow} ${item.index + 1}`"
@@ -442,6 +466,8 @@ const wrapperStyle = computed(() =>
             <td
               v-for="column in columns"
               :key="column.key"
+              role="cell"
+              :headers="`u-table-col-${column.key}`"
               :data-label="column.title"
               :style="{ textAlign: column.align }"
               :class="{ 'is-ellipsis': column.ellipsis }"
@@ -514,8 +540,10 @@ const wrapperStyle = computed(() =>
   background: var(--uilo-color-bg-subtle);
 }
 
-.u-table tbody tr:hover :where(td) {
-  background: var(--uilo-color-bg-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .u-table tbody tr:hover :where(td) {
+    background: var(--uilo-color-bg-subtle);
+  }
 }
 
 .u-table tbody tr.is-selected :where(td) {
@@ -552,6 +580,32 @@ const wrapperStyle = computed(() =>
   text-align: left;
 }
 
+.u-table__sortbar {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+  padding-bottom: var(--uilo-space-2);
+}
+
+.u-table__sortbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uilo-space-1);
+  min-height: max(var(--uilo-size-24), var(--uilo-control-height-touch-min));
+  padding: 0 var(--uilo-space-3);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-secondary);
+  cursor: pointer;
+  font: inherit;
+}
+
+.u-table__sortbar-item.is-active {
+  border-color: var(--uilo-color-action-primary);
+  color: var(--uilo-color-action-primary);
+}
+
 .u-table__sort {
   display: flex;
   width: 100%;
@@ -579,7 +633,7 @@ const wrapperStyle = computed(() =>
 }
 
 .u-table__sort:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
   outline-offset: var(--uilo-focus-ring-offset);
 }
 
@@ -655,8 +709,17 @@ const wrapperStyle = computed(() =>
     overflow-x: visible;
   }
 
+  .u-table__sortbar {
+    display: flex;
+  }
+
   .u-table thead {
-    display: none;
+    position: absolute;
+    width: var(--uilo-pixel-offset);
+    height: var(--uilo-pixel-offset);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .u-table tbody,
