@@ -44,10 +44,10 @@
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "@uilo/cli-config": "^0.1.2",
-    "@uilo/cli-docs": "^0.2.0",
-    "@uilo/cli-rules": "^0.1.0",
+    "@uilo/cli-docs": "^0.3.1",
+    "@uilo/cli-rules": "^0.1.5",
     "@uilo/kit-badge": "^0.2.0",
-    "@uilo/lint-config": "^0.1.1",
+    "@uilo/lint-config": "^0.1.4",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vitest/browser": "2.1.9",
@@ -80,7 +80,8 @@
     "@uilo/kit-checkbox": "^0.1.1",
     "@uilo/kit-config": "^0.1.1",
     "@uilo/kit-style": "^0.1.0",
-    "@uilo/kit-tokens": "^0.1.1"
+    "@uilo/kit-tokens": "^0.1.1",
+    "@uilo/kit-unit": "^0.1.0"
   },
   "repository": {
     "type": "git",

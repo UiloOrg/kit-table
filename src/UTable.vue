@@ -163,6 +163,7 @@ export interface Slots {
 <script setup lang="ts">
 import { UCheckbox } from '@uilo/kit-checkbox';
 import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
@@ -346,10 +347,7 @@ const wrapperStyle = computed(() =>
   props.maxHeight === undefined
     ? undefined
     : {
-        maxHeight:
-          typeof props.maxHeight === 'number'
-            ? `calc(${props.maxHeight} * var(--uilo-unit))`
-            : props.maxHeight,
+        maxHeight: typeof props.maxHeight === 'number' ? px(props.maxHeight) : props.maxHeight,
       },
 );
 </script>
@@ -406,8 +404,11 @@ const wrapperStyle = computed(() =>
             :key="column.key"
             scope="col"
             role="columnheader"
-            :style="{ width: column.width, textAlign: column.align }"
-            :class="{ 'is-ellipsis': column.ellipsis, 'is-sortable': column.sortable }"
+            :style="{ width: column.width }"
+            :class="[
+              `is-align-${column.align ?? 'left'}`,
+              { 'is-ellipsis': column.ellipsis, 'is-sortable': column.sortable },
+            ]"
             :aria-sort="ariaSort(column)"
           >
             <button
@@ -454,7 +455,7 @@ const wrapperStyle = computed(() =>
             v-for="item in sortedRows"
             :key="item.key"
             role="row"
-            :class="{ 'is-selected': selectable && isSelected(item) }"
+            :class="{ 'is-selected': selectable && isSelected(item), 'has-select': selectable }"
           >
             <td v-if="selectable" class="u-table__select" role="cell">
               <UCheckbox
@@ -464,13 +465,18 @@ const wrapperStyle = computed(() =>
               />
             </td>
             <td
-              v-for="column in columns"
+              v-for="(column, columnIndex) in columns"
               :key="column.key"
               role="cell"
               :headers="`u-table-col-${column.key}`"
               :data-label="column.title"
-              :style="{ textAlign: column.align }"
-              :class="{ 'is-ellipsis': column.ellipsis }"
+              :class="[
+                `is-align-${column.align ?? 'left'}`,
+                {
+                  'is-ellipsis': column.ellipsis,
+                  'u-table__cell--title': columnIndex === 0,
+                },
+              ]"
             >
               <slot
                 name="cell"
@@ -517,6 +523,17 @@ const wrapperStyle = computed(() =>
   padding: var(--uilo-space-3);
   text-align: left;
   vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.u-table th.is-align-center,
+.u-table td.is-align-center {
+  text-align: center;
+}
+
+.u-table th.is-align-right,
+.u-table td.is-align-right {
+  text-align: right;
 }
 
 .u-table th {
@@ -602,8 +619,9 @@ const wrapperStyle = computed(() =>
 }
 
 .u-table__sortbar-item.is-active {
-  border-color: var(--uilo-color-action-primary);
-  color: var(--uilo-color-action-primary);
+  border-color: var(--uilo-color-action-subtle-fg);
+  background: var(--uilo-color-action-subtle);
+  color: var(--uilo-color-action-subtle-fg);
 }
 
 .u-table__sort {
@@ -630,11 +648,6 @@ const wrapperStyle = computed(() =>
 .u-table__sort:hover,
 .u-table__sort:focus-visible {
   color: var(--uilo-color-text-primary);
-}
-
-.u-table__sort:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-table__sort-icon {
@@ -703,14 +716,40 @@ const wrapperStyle = computed(() =>
   }
 }
 
-/* 手机触屏：表格自动卡片化，避免横向滚动丢失列信息 */
+/*
+ * 手机触屏：表格卡片化。参考 Ant Design Mobile / Vant 的列表方案，
+ * 首列作为卡片标题，其余列降级为标签 + 值；选择列与标题同行。
+ * 用行间 margin 而非卡片 margin-bottom，避免底部残留空白。
+ */
 @media (pointer: coarse) and (width < 640px) {
   .u-table {
     overflow-x: visible;
   }
 
+  .u-table.is-bordered {
+    border: 0;
+  }
+
+  .u-table.is-bordered td {
+    border: 0;
+  }
+
   .u-table__sortbar {
     display: flex;
+    flex-wrap: nowrap;
+    gap: var(--uilo-space-2);
+    padding-bottom: var(--uilo-space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .u-table__sortbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .u-table__sortbar-item {
+    flex: none;
   }
 
   .u-table thead {
@@ -722,41 +761,301 @@ const wrapperStyle = computed(() =>
     white-space: nowrap;
   }
 
-  .u-table tbody,
-  .u-table tbody tr {
+  .u-table tbody {
     display: block;
   }
 
-  .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) {
-    margin-bottom: var(--uilo-space-3);
-    padding: var(--uilo-space-2) var(--uilo-space-3);
+  .u-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--uilo-space-3);
+    box-sizing: border-box;
+    padding: var(--uilo-space-3) var(--uilo-space-4);
     border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
-    border-radius: var(--uilo-radius-md);
+    border-radius: var(--uilo-radius-lg);
     background: var(--uilo-color-bg-surface);
   }
 
-  .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) td {
+  .u-table tbody tr.has-select {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .u-table tbody tr + tr {
+    margin-top: var(--uilo-space-3);
+  }
+
+  .u-table tbody tr td {
     display: flex;
+    grid-column: 1 / -1;
     align-items: center;
     justify-content: space-between;
     gap: var(--uilo-space-3);
-    min-height: max(var(--uilo-control-height-md), var(--uilo-control-height-touch-min));
+    min-width: 0;
+    min-height: 0;
     padding: var(--uilo-space-1) 0;
     border: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+    text-align: right;
   }
 
-  .u-table tbody tr:not(.u-table__empty, .u-table__skeleton) td::before {
+  .u-table tbody tr td:not(.u-table__select, .u-table__cell--title)::before {
     flex: none;
     color: var(--uilo-color-text-muted);
+    font-size: var(--uilo-font-size-12);
     content: attr(data-label);
   }
 
+  .u-table tbody tr td:not([data-label])::before {
+    display: none;
+  }
+
+  .u-table td.u-table__cell--title {
+    border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
+    grid-row: 1;
+    grid-column: 2;
+    min-height: 0;
+    padding: 0 0 var(--uilo-space-2);
+    color: var(--uilo-color-text-primary);
+    font-size: var(--uilo-font-size-14);
+    font-weight: var(--uilo-font-weight-semibold);
+    line-height: var(--uilo-line-height-snug);
+    text-align: left;
+  }
+
+  .u-table tbody tr:where(:not(.has-select)) td.u-table__cell--title {
+    grid-column: 1 / -1;
+  }
+
+  .u-table tr:where(.has-select) td.u-table__cell--title {
+    min-height: var(--uilo-control-height-touch);
+  }
+
+  .u-table td.u-table__cell--title::before {
+    content: none;
+  }
+
+  .u-table td.u-table__cell--title + td {
+    border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+  }
+
   .u-table td.u-table__select {
+    grid-row: 1;
+    grid-column: 1;
+    align-items: flex-start;
     justify-content: flex-start;
+    padding: 0 var(--uilo-space-2) 0 0;
+    text-align: left;
   }
 
   .u-table td.u-table__select::before {
-    content: '';
+    content: none;
+  }
+
+  .u-table tbody tr.is-selected {
+    background: var(--uilo-color-action-subtle);
+  }
+
+  .u-table tbody tr.is-selected :where(td) {
+    background: transparent;
+  }
+
+  .u-table.is-striped :where(tbody tr:nth-child(even) td) {
+    background: transparent;
+  }
+
+  .u-table tbody tr:hover :where(td) {
+    background: transparent;
+  }
+
+  .u-table td.is-ellipsis {
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  .u-table__empty td {
+    justify-content: center;
+    padding: var(--uilo-space-6) var(--uilo-space-3);
+    text-align: center;
+  }
+
+  .u-table__skeleton td {
+    min-height: 0;
+  }
+}
+
+/* 无头预览与文档站用 html[data-uilo-touch] 模拟触屏，保持与真机一致 */
+@media (width < 640px) {
+  :where(:root[data-uilo-touch]) .u-table {
+    overflow-x: visible;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table.is-bordered {
+    border: 0;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table.is-bordered td {
+    border: 0;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table__sortbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--uilo-space-2);
+    padding-bottom: var(--uilo-space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table__sortbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table__sortbar-item {
+    flex: none;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table thead {
+    position: absolute;
+    width: var(--uilo-pixel-offset);
+    height: var(--uilo-pixel-offset);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody {
+    display: block;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--uilo-space-3);
+    box-sizing: border-box;
+    padding: var(--uilo-space-3) var(--uilo-space-4);
+    border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+    border-radius: var(--uilo-radius-lg);
+    background: var(--uilo-color-bg-surface);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr.has-select {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr + tr {
+    margin-top: var(--uilo-space-3);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr td {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--uilo-space-3);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--uilo-space-1) 0;
+    border: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  :where(:root[data-uilo-touch])
+    .u-table
+    tbody
+    tr
+    td:not(.u-table__select, .u-table__cell--title)::before {
+    flex: none;
+    color: var(--uilo-color-text-muted);
+    font-size: var(--uilo-font-size-12);
+    content: attr(data-label);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr td:not([data-label])::before {
+    display: none;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table td.u-table__cell--title {
+    grid-row: 1;
+    grid-column: 2;
+    min-height: 0;
+    padding: 0 0 var(--uilo-space-2);
+    color: var(--uilo-color-text-primary);
+    font-size: var(--uilo-font-size-14);
+    font-weight: var(--uilo-font-weight-semibold);
+    line-height: var(--uilo-line-height-snug);
+    text-align: left;
+  }
+
+  :where(:root[data-uilo-touch])
+    .u-table
+    tbody
+    tr:where(:not(.has-select))
+    td.u-table__cell--title {
+    grid-column: 1 / -1;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tr:where(.has-select) td.u-table__cell--title {
+    min-height: var(--uilo-control-height-touch);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table td.u-table__cell--title::before {
+    content: none;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table td.u-table__cell--title + td {
+    border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table td.u-table__select {
+    grid-row: 1;
+    grid-column: 1;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0 var(--uilo-space-2) 0 0;
+    text-align: left;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table td.u-table__select::before {
+    content: none;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr.is-selected {
+    background: var(--uilo-color-action-subtle);
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr.is-selected :where(td) {
+    background: transparent;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table.is-striped :where(tbody tr:nth-child(even) td) {
+    background: transparent;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table tbody tr:hover :where(td) {
+    background: transparent;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table td.is-ellipsis {
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table__empty td {
+    justify-content: center;
+    padding: var(--uilo-space-6) var(--uilo-space-3);
+    text-align: center;
+  }
+
+  :where(:root[data-uilo-touch]) .u-table__skeleton td {
+    min-height: 0;
   }
 }
 </style>
