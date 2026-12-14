@@ -16,7 +16,7 @@
 - 分类：数据展示
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
-- 文档：[uilo.dev/zh-CN/components/table](https://uilo.dev/zh-CN/components/table)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/table](https://uiloorg.github.io/kit/zh-CN/components/table)
 
 ## 安装
 
