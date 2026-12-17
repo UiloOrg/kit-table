@@ -6,6 +6,8 @@ import SortDemo from '../../examples/SortDemo.vue';
 import StatesDemo from '../../examples/StatesDemo.vue';
 import StickyDemo from '../../examples/StickyDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 createApp(BasicDemo).mount('#app');
 
 for (const [id, component] of [
@@ -13,6 +15,7 @@ for (const [id, component] of [
   ['selection', SelectionDemo],
   ['sticky', StickyDemo],
   ['states', StatesDemo],
+  ['coverage', CoverageDemo],
 ] as const) {
   const container = document.createElement('div');
   container.id = id;

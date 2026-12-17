@@ -13,7 +13,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-table/blob/main/README.z
 
 Lightweight data table with column widths, alignment, truncation, sorting, row selection, sticky header, loading skeletons, empty states and custom cells.
 
-- Category: Data Display
+- Category: Data
 - Since: 0.1.0
 - Repository: [UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
 - Documentation: [uiloorg.github.io/kit/components/table](https://uiloorg.github.io/kit/components/table)
