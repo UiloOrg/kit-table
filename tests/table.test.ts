@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
 
-import UTable from '../src/UTable.vue';
+import { UTable } from '../src';
 
 const columns = [
   { key: 'name', title: '应用' },
@@ -119,6 +119,129 @@ describe('UTable', () => {
     await inputs()[0].setValue(true);
     expect(wrapper.emitted('update:selectedKeys')?.at(-1)).toEqual([[1, 2]]);
     expect(wrapper.emitted('selection-change')?.at(-1)).toEqual([[1, 2], rows]);
+  });
+
+  it('受控 selectedKeys 变化时同步选中行', async () => {
+    const wrapper = mount(UTable, {
+      props: { columns, rows, rowKey: 'id', selectable: true, selectedKeys: [1] },
+    });
+    expect(wrapper.findAll('tbody tr')[0]!.classes()).toContain('is-selected');
+    await wrapper.setProps({ selectedKeys: [2] });
+    const tableRows = wrapper.findAll('tbody tr');
+    expect(tableRows[0]!.classes()).not.toContain('is-selected');
+    expect(tableRows[1]!.classes()).toContain('is-selected');
+  });
+
+  it('受控排序字段变化时更新内部排序状态', async () => {
+    const sortColumns = [
+      { key: 'name', title: '应用', sortable: true },
+      { key: 'count', title: '数量', sortable: true },
+    ];
+    const sortRows = [
+      { id: 1, name: 'b', count: 2 },
+      { id: 2, name: 'a', count: 10 },
+    ];
+    const wrapper = mount(UTable, {
+      props: { columns: sortColumns, rows: sortRows, rowKey: 'id' },
+    });
+    await wrapper.setProps({ sortKey: 'name' });
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['a10', 'b2']);
+    await wrapper.setProps({ sortKey: undefined });
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['a10', 'b2']);
+    await wrapper.setProps({ sortOrder: 'desc' });
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['b2', 'a10']);
+    await wrapper.setProps({ sortOrder: undefined });
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['b2', 'a10']);
+  });
+
+  it('支持字符串与日期排序', async () => {
+    const valueColumns = [
+      { key: 'name', title: '名称', sortable: true },
+      { key: 'date', title: '日期', sortable: true },
+    ];
+    const valueRows = [
+      { id: 1, name: 'b', date: new Date('2026-01-01T00:00:00Z') },
+      { id: 2, name: 'a', date: new Date('2026-01-02T00:00:00Z') },
+    ];
+    const wrapper = mount(UTable, {
+      props: { columns: valueColumns, rows: valueRows, rowKey: 'id' },
+    });
+    const names = () => wrapper.findAll('tbody tr').map((row) => row.findAll('td')[0]!.text());
+    await wrapper.findAll('th')[0]!.find('button').trigger('click');
+    expect(names()).toEqual(['a', 'b']);
+    await wrapper.findAll('th')[1]!.find('button').trigger('click');
+    expect(names()).toEqual(['b', 'a']);
+  });
+
+  it('排序时空值排在末尾', async () => {
+    const valueColumns = [{ key: 'value', title: '值', sortable: true }];
+    const valueRows = [
+      { id: 1, value: null },
+      { id: 2, value: 'b' },
+      { id: 3, value: '' },
+      { id: 4, value: 'a' },
+    ];
+    const wrapper = mount(UTable, {
+      props: { columns: valueColumns, rows: valueRows, rowKey: 'id' },
+    });
+    await wrapper.findAll('th')[0]!.find('button').trigger('click');
+    expect(wrapper.findAll('tbody tr').map((row) => row.find('td').text())).toEqual([
+      'a',
+      'b',
+      '—',
+      '—',
+    ]);
+  });
+
+  it('取消勾选单行与取消全选', async () => {
+    const rowWrapper = mount(UTable, {
+      props: {
+        columns,
+        rows,
+        rowKey: 'id',
+        selectable: true,
+        defaultSelectedKeys: [1, 2],
+      },
+    });
+    await rowWrapper.findAll('input[type="checkbox"]')[1]!.setValue(false);
+    expect(rowWrapper.emitted('update:selectedKeys')?.[0]).toEqual([[2]]);
+    expect(rowWrapper.emitted('selection-change')?.[0]).toEqual([[2], [rows[1]]]);
+
+    const allWrapper = mount(UTable, {
+      props: {
+        columns,
+        rows,
+        rowKey: 'id',
+        selectable: true,
+        defaultSelectedKeys: [1, 2],
+      },
+    });
+    await allWrapper.findAll('input[type="checkbox"]')[0]!.setValue(false);
+    expect(allWrapper.emitted('update:selectedKeys')?.[0]).toEqual([[]]);
+    expect(allWrapper.emitted('selection-change')?.[0]).toEqual([[], []]);
+  });
+
+  it('排序方向为空时点击表头回到升序', async () => {
+    const sortColumns = [{ key: 'name', title: '应用', sortable: true }];
+    const sortRows = [
+      { id: 1, name: 'b' },
+      { id: 2, name: 'a' },
+    ];
+    const wrapper = mount(UTable, {
+      props: {
+        columns: sortColumns,
+        rows: sortRows,
+        rowKey: 'id',
+        sortKey: 'name',
+        sortOrder: null,
+      },
+    });
+    await wrapper.findAll('th')[0]!.find('button').trigger('click');
+    expect(wrapper.emitted('update:sortKey')?.[0]).toEqual(['name']);
+    expect(wrapper.emitted('update:sortOrder')?.[0]).toEqual(['asc']);
+    expect(wrapper.emitted('sort-change')?.[0]).toEqual([{ key: 'name', order: 'asc' }]);
+    await wrapper.setProps({ sortOrder: 'asc' });
+    expect(wrapper.findAll('tbody tr').map((row) => row.text())).toEqual(['a', 'b']);
   });
 
   it('固定表头、加载骨架与空态跨列', () => {
