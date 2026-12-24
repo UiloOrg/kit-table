@@ -12,7 +12,6 @@
 轻量数据表格，支持列宽、对齐、省略、排序、行选择、固定表头、加载骨架、空状态与自定义单元格。
 
 - 分类：数据
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-table](https://github.com/UiloOrg/kit-table)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/table](https://uiloorg.github.io/kit/zh-CN/components/table)
 
