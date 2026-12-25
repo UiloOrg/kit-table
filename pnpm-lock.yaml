@@ -36,9 +36,6 @@ importers:
       '@uilo/cli-press':
         specifier: ^1.0.0
         version: 1.0.0(@playwright/test@1.65.0)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
-      '@uilo/cli-publish':
-        specifier: ^0.1.2
-        version: 0.1.2
       '@uilo/config':
         specifier: ^1.0.0
         version: 1.0.0(@playwright/test@1.65.0)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)
@@ -202,28 +199,24 @@ packages:
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@ast-grep/napi-linux-arm64-musl@0.36.3':
     resolution: {integrity: sha512-2XRmNYuovZu0Pa4J3or4PKMkQZnXXfpVcCrPwWB/2ytX7XUo+TWLgYE8rPVnJOyw5zujkveFb0XUrro9mQgLzw==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@ast-grep/napi-linux-x64-gnu@0.36.3':
     resolution: {integrity: sha512-mTwPRbBi1feGqR2b5TWC5gkEDeRi8wfk4euF5sKNihfMGHj6pdfINHQ3QvLVO4C7z0r/wgWLAvditFA0b997dg==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@ast-grep/napi-linux-x64-musl@0.36.3':
     resolution: {integrity: sha512-tMGPrT+zuZzJK6n1cD1kOii7HYZE9gUXjwtVNE/uZqXEaWP6lmkfoTMbLjnxEe74VQbmaoDGh1/cjrDBnqC6Uw==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@ast-grep/napi-win32-arm64-msvc@0.36.3':
     resolution: {integrity: sha512-7pFyr9+dyV+4cBJJ1I57gg6PDXP3GBQeVAsEEitzEruxx4Hb4cyNro54gGtlsS+6ty+N0t004tPQxYO2VrsPIg==}
@@ -895,79 +888,66 @@ packages:
     resolution: {integrity: sha512-ksR3ZmzHrm6HOUP8UlDBy5hNTcG9cEIa3EyGnxn5BjorLRjBh4ucxhwjwwVEm0dqcIN4Egc/XjDUiPQwN1ic9A==}
     cpu: [arm]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm-musleabihf@4.68.2':
     resolution: {integrity: sha512-STZVVBM35wULVsQah0xKfCBQMPpHliOfjnRaUNT35jrbpfapUrD8ix6Yhl7tLHW0xQSWotXSSghjUi/DclwRSw==}
     cpu: [arm]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-arm64-gnu@4.68.2':
     resolution: {integrity: sha512-Fm/GPC2R0zlJYQIp9aY9L1lO2z+P+UrcvXG6fhubfo/BbMOLZlLXshnbECOTqr3pxfZFb6nNn0QgDETDtrX7TQ==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-arm64-musl@4.68.2':
     resolution: {integrity: sha512-VoqlckWcwNF3WqsUkLZg91zYFgBvrC37Lc5e8AU+BKdCUFDMPoN0Rsin/LvF+rBVF527gWo5KT0oHkaAZaL1GA==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-loong64-gnu@4.68.2':
     resolution: {integrity: sha512-Zr8X/SUf7Jjwxt99BqPDF/Wq+sz4oUBIP6HBaFQWwb8wO1nV6LBIpD6jB9cMybLho93Z+B8rrN0uXEL6oNOUJQ==}
     cpu: [loong64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-musl@4.68.2':
     resolution: {integrity: sha512-2EhrYEJNXIyhSZESwm/kCke1tiH7QAPOU3v3MsLM9J+Nfn2QCDe/pGROUAvYFK0BL2MEbzNgfrqrbnE5CFXkLw==}
     cpu: [loong64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-ppc64-gnu@4.68.2':
     resolution: {integrity: sha512-IC0dYuEQknw0m2FYBNBKlbrgBJBH5OMRiaRfCc4CFSpYnmDnqTpNSv+TgX+loezGTdRjBNZuYZi3t+Oc5NxNYg==}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-ppc64-musl@4.68.2':
     resolution: {integrity: sha512-Zlzm6fGuDvtAqMEl071/g17vxq6u2Y2v/rON/gDY4NvzWLJ41BGAlwhF3QuAzwq05zIPo4LYzdqwhx3oisYCUw==}
     cpu: [ppc64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-riscv64-gnu@4.68.2':
     resolution: {integrity: sha512-KhEpYRtHZ3Kj4shavjXeH+K1bQlA6UbP6MJ45rMPF/11JlZb1SRNLeuWCdigUEoMMaFO4+LwwcS+ew1SoLJu/g==}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-riscv64-musl@4.68.2':
     resolution: {integrity: sha512-LPn9qvPsM/Ofd6Ekq3im6nB8Tk1ruJhTd3x/2bJkTR8m/XTsfxA+EU0RJ23WJqgJg123kitHAqbEK7B4cL1uPg==}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-linux-s390x-gnu@4.68.2':
     resolution: {integrity: sha512-Q1+E+pzSP+FiXuIZtxKR+pK7l2KQ9gsM+VaFPv1LR277kp7l61crG46WGLKLLay3Js5cvyU9Keqdzxa1EcFO+g==}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-gnu@4.68.2':
     resolution: {integrity: sha512-3Btp4Lca/WzsmbaKu9Lh9d/XwyRDIegd/5khRBusHGw/Ll6SoF5Shn63OrjPdkLcpNi2PGDApXzNmxriRxGYjA==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@rollup/rollup-linux-x64-musl@4.68.2':
     resolution: {integrity: sha512-5SKVaUiVs18+DGBnpg0mORGxgq/0udczngGxV/vf2nvK1djqpOKIxY/+8rBWxAbWGRE4RnnwxWabDwJN3pCwIQ==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@rollup/rollup-openbsd-x64@4.68.2':
     resolution: {integrity: sha512-KBpm48/lESsHgWd+dRlcy18APBYhXU4Jb6VlJoqbpWNwfpztFXwP22qVv9aHd3k1quSrmLeJwYLc7rpQ+BFZrw==}
@@ -1157,31 +1137,26 @@ packages:
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@uilo/cli-agents-md@1.0.0':
-    resolution: {integrity: sha512-7l2G7Zm+DIeSsDODzwExTgd3D0SwWcaMF6xF1KG3XAN5DYCX7riBoq/ERO80tniNh8ofLM9Aw6C9FlIa8r73iQ==, tarball: http://127.0.0.1:4873/@uilo/cli-agents-md/-/cli-agents-md-1.0.0.tgz}
+    resolution: {integrity: sha512-7l2G7Zm+DIeSsDODzwExTgd3D0SwWcaMF6xF1KG3XAN5DYCX7riBoq/ERO80tniNh8ofLM9Aw6C9FlIa8r73iQ==}
     engines: {node: '>=24'}
     hasBin: true
 
   '@uilo/cli-ci@1.0.0':
-    resolution: {integrity: sha512-fhZY0m9ymvtc9v9EtmferpI9aXRBNhYZsenVY0uozrm/2zLEDK8VDGGsp2tafez0KUFq5ZIXvLUQQ6MLq21jyQ==, tarball: http://127.0.0.1:4873/@uilo/cli-ci/-/cli-ci-1.0.0.tgz}
+    resolution: {integrity: sha512-fhZY0m9ymvtc9v9EtmferpI9aXRBNhYZsenVY0uozrm/2zLEDK8VDGGsp2tafez0KUFq5ZIXvLUQQ6MLq21jyQ==}
     engines: {node: '>=24'}
     hasBin: true
 
   '@uilo/cli-i18n@1.0.0':
-    resolution: {integrity: sha512-MkaoNT/nSEk5zwwZ0uNxM8Ifn0IKprWjeHeLNhcm23D40QrYMxd0fwXyOwdY3eJsFBrKJ5WKp6JewJMAl4DmKg==, tarball: http://127.0.0.1:4873/@uilo/cli-i18n/-/cli-i18n-1.0.0.tgz}
+    resolution: {integrity: sha512-MkaoNT/nSEk5zwwZ0uNxM8Ifn0IKprWjeHeLNhcm23D40QrYMxd0fwXyOwdY3eJsFBrKJ5WKp6JewJMAl4DmKg==}
     engines: {node: '>=24'}
 
   '@uilo/cli-press@1.0.0':
-    resolution: {integrity: sha512-kruBzOgrDyIb6ltRbIhIK66WsGym6CqHsqYa0a6GydnI+hkO4HNxzjTeXcMLdqcXEYazRdVMdEtdoycAdqybyQ==, tarball: http://127.0.0.1:4873/@uilo/cli-press/-/cli-press-1.0.0.tgz}
-    engines: {node: '>=24'}
-    hasBin: true
-
-  '@uilo/cli-publish@0.1.2':
-    resolution: {integrity: sha512-bslWcidMunHHRTYwL+KEX3O1pI1njl4hINKNYuE1R2LU/ZAgSLrzTA7teidTV5bsASumyl11plv0KTBBhUjCyQ==, tarball: http://127.0.0.1:4873/@uilo/cli-publish/-/cli-publish-0.1.2.tgz}
+    resolution: {integrity: sha512-kruBzOgrDyIb6ltRbIhIK66WsGym6CqHsqYa0a6GydnI+hkO4HNxzjTeXcMLdqcXEYazRdVMdEtdoycAdqybyQ==}
     engines: {node: '>=24'}
     hasBin: true
 
   '@uilo/config@1.0.0':
-    resolution: {integrity: sha512-VA1TApXSiuK1P113ZnLoepocg/Yby8dSBRLbSB+JZoQUF+k3P4W2tUUI1RW+qj6cX4PYFOGcj6i0IZP3PXX6Cg==, tarball: http://127.0.0.1:4873/@uilo/config/-/config-1.0.0.tgz}
+    resolution: {integrity: sha512-ZDMAbJeRzMdcfu2oaoukNET3H3oNJnHkp108IBkdWhsZtkEAeVIIWBCs1I0DmlL09KXtyq1y5twA4ZadrVEpeg==}
     engines: {node: '>=24'}
     peerDependencies:
       '@playwright/test': ^1.49.1
@@ -1190,48 +1165,48 @@ packages:
       vitest: ^2.1.8
 
   '@uilo/i18n@1.0.0':
-    resolution: {integrity: sha512-gY/2cywS4dV3dIcpoj9g2cI9Hu79JBU+u9nD0/nzrJb3TOJxo+5cPYksjSpAU2vt1+G3YkPDKUs7lpgf4XM8gA==, tarball: http://127.0.0.1:4873/@uilo/i18n/-/i18n-1.0.0.tgz}
+    resolution: {integrity: sha512-gY/2cywS4dV3dIcpoj9g2cI9Hu79JBU+u9nD0/nzrJb3TOJxo+5cPYksjSpAU2vt1+G3YkPDKUs7lpgf4XM8gA==}
     engines: {node: '>=24'}
     hasBin: true
 
   '@uilo/kit-badge@1.0.0':
-    resolution: {integrity: sha512-W3l+NrflGzBiswhfbMAt9JCecyLdukBNSiaW3a/4dQi17dV9y7B7+JjvERHkYuq94jyWbxgzn8Ct48ULS3FadA==, tarball: http://127.0.0.1:4873/@uilo/kit-badge/-/kit-badge-1.0.0.tgz}
+    resolution: {integrity: sha512-W3l+NrflGzBiswhfbMAt9JCecyLdukBNSiaW3a/4dQi17dV9y7B7+JjvERHkYuq94jyWbxgzn8Ct48ULS3FadA==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
   '@uilo/kit-checkbox@1.0.0':
-    resolution: {integrity: sha512-PYZmyeBftxGfv7nKMF0QvheshV9fSFoStTJJQcMj4JLHCqOQXc9LueUms5T2A2lJ6zo1HaicCN50kG2ck3tUnQ==, tarball: http://127.0.0.1:4873/@uilo/kit-checkbox/-/kit-checkbox-1.0.0.tgz}
+    resolution: {integrity: sha512-PYZmyeBftxGfv7nKMF0QvheshV9fSFoStTJJQcMj4JLHCqOQXc9LueUms5T2A2lJ6zo1HaicCN50kG2ck3tUnQ==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
   '@uilo/kit-config@1.0.0':
-    resolution: {integrity: sha512-jab0D9UGibnn2pLtUvtb6tX+ZNsNw1/aU87gHUJCkEWnMFp9FHDgVj2qOAj62yQFRam1uv5XSvaeLq9sZZETJg==, tarball: http://127.0.0.1:4873/@uilo/kit-config/-/kit-config-1.0.0.tgz}
+    resolution: {integrity: sha512-jab0D9UGibnn2pLtUvtb6tX+ZNsNw1/aU87gHUJCkEWnMFp9FHDgVj2qOAj62yQFRam1uv5XSvaeLq9sZZETJg==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
   '@uilo/kit-overlay@1.0.0':
-    resolution: {integrity: sha512-CdBKMCM16CScXortBQQIHnai5mhqRyWGABJMkBpbXA0zRLZxuHfouqJp/U662/uRhBr/QXZrDQNJjPtghXqOig==, tarball: http://127.0.0.1:4873/@uilo/kit-overlay/-/kit-overlay-1.0.0.tgz}
+    resolution: {integrity: sha512-CdBKMCM16CScXortBQQIHnai5mhqRyWGABJMkBpbXA0zRLZxuHfouqJp/U662/uRhBr/QXZrDQNJjPtghXqOig==}
     engines: {node: '>=24'}
     peerDependencies:
       vue: ^3.5.0
 
   '@uilo/kit-style@1.0.0':
-    resolution: {integrity: sha512-/im+t0nAOPJu0NCFx+W+YYiGmhoYTEjsGAnJcjMF8FDvEwpikFCamrKmOtRqrEkwfaQHPDrPSkP3AjG1y28YVw==, tarball: http://127.0.0.1:4873/@uilo/kit-style/-/kit-style-1.0.0.tgz}
+    resolution: {integrity: sha512-/im+t0nAOPJu0NCFx+W+YYiGmhoYTEjsGAnJcjMF8FDvEwpikFCamrKmOtRqrEkwfaQHPDrPSkP3AjG1y28YVw==}
     engines: {node: '>=24'}
 
   '@uilo/kit-tokens@1.0.0':
-    resolution: {integrity: sha512-TOv+SD+hIXt39cEUuHvLY4EY2JgHdVVFJ+1zQlLoWmhmJs4knFgCX+/S/E8u14uxb8APi8b4Ch4Ulzx/+XFg8A==, tarball: http://127.0.0.1:4873/@uilo/kit-tokens/-/kit-tokens-1.0.0.tgz}
+    resolution: {integrity: sha512-TOv+SD+hIXt39cEUuHvLY4EY2JgHdVVFJ+1zQlLoWmhmJs4knFgCX+/S/E8u14uxb8APi8b4Ch4Ulzx/+XFg8A==}
     engines: {node: '>=24'}
 
   '@uilo/kit-unit@1.0.0':
-    resolution: {integrity: sha512-U8Iq2uBn8yVQf8zuiQxzzxvbvE/pHP2pQgOmx4fnJZ3jLKPwc0VUq6iCDjh0QygNX57Rw5bep9tSt4HClGKSXw==, tarball: http://127.0.0.1:4873/@uilo/kit-unit/-/kit-unit-1.0.0.tgz}
+    resolution: {integrity: sha512-U8Iq2uBn8yVQf8zuiQxzzxvbvE/pHP2pQgOmx4fnJZ3jLKPwc0VUq6iCDjh0QygNX57Rw5bep9tSt4HClGKSXw==}
     engines: {node: '>=24'}
 
   '@uilo/test-utils@1.0.0':
-    resolution: {integrity: sha512-xc0SbYPjVqE8+YQITWKocQeBMvSeONksEIkJx/d4TDhIEFX8Jlf2Nl+BLGwyYmf9Pi0WyPUE9p8LKJZ5R9IGYQ==, tarball: http://127.0.0.1:4873/@uilo/test-utils/-/test-utils-1.0.0.tgz}
+    resolution: {integrity: sha512-xc0SbYPjVqE8+YQITWKocQeBMvSeONksEIkJx/d4TDhIEFX8Jlf2Nl+BLGwyYmf9Pi0WyPUE9p8LKJZ5R9IGYQ==}
     engines: {node: '>=24'}
     peerDependencies:
       '@playwright/test': '>=1.49.0'
@@ -1281,61 +1256,51 @@ packages:
     resolution: {integrity: sha512-Z/Rax87moZHsuvJ8awdfP+zrMlsCt3d7mggUPIiPe32KpeagimyzJWnZSMQoV67an9uVQghyh92Pc0VprITnYA==}
     cpu: [arm64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-arm64-musl@1.13.0':
     resolution: {integrity: sha512-oUzXz8hNvFLNEAag8lBKJe1euiV2dmGHAR+eQ5fNpsZO0F1K7IMRb4J6pqYsd7uLMRQNPiu5A1WKUJHbFLWbbw==}
     cpu: [arm64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-linux-loong64-gnu@1.13.0':
     resolution: {integrity: sha512-BxhGYvZBg0YrvNOeSEGR3eNklwXYy0mUJk7oeGJvZoQMKM68zYvbbf52+fQI3Le4X0fW276FTKIoTwjpMob80A==}
     cpu: [loong64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-loong64-musl@1.13.0':
     resolution: {integrity: sha512-nZcIuup9Ar3gAlqoZfX/KW6x83TMI11tLpCjldZG5M1KeY8qNUPNJJ71+sPvG8HMBpoh+ix1pAm5gkMFvcSAcQ==}
     cpu: [loong64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-linux-ppc64-gnu@1.13.0':
     resolution: {integrity: sha512-AG6AgdDrkRNjAPwD/cftFJGgZUWCiJX+E8vpYCDEnwFHLTHZ7ppBiU6/vyPPwrfjcPUPQCDbbxE/eZUXsx49jQ==}
     cpu: [ppc64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-riscv64-gnu@1.13.0':
     resolution: {integrity: sha512-6vOqYGcAmzpRWpUURWutzvpf1qJ6eOu5cfYObdtPJnzZ0+Kw4cw+ZkZJqIYEh8fPuTBwSYDL/FwlUhma1G/JVQ==}
     cpu: [riscv64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-riscv64-musl@1.13.0':
     resolution: {integrity: sha512-4HeIn0S2KVUowK0A+EweXrDvZ8CKHEfTtif0kx9vt3ORNsqcXNFFIFnHE0tizma3/Gt5OGrU2ovYNuj+D/bN4g==}
     cpu: [riscv64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-linux-s390x-gnu@1.13.0':
     resolution: {integrity: sha512-JfkvqY7NZbxyhexLE+g6Z8Hsx4utHOGaVazAVghPiBn8Upw2iERZPpKYnW1FBVU4WStv/BiIsoK/Muke0E7asA==}
     cpu: [s390x]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-x64-gnu@1.13.0':
     resolution: {integrity: sha512-iwjLeVdZo/8v5OKAeRIC+4VQV045t1EPZr5B/AVLgUQ04IdtNthWzg6not2cNjZgH2gHpSf4fOXMmN83aLO1FA==}
     cpu: [x64]
     os: [linux]
-    libc: [glibc]
 
   '@unrs/resolver-binding-linux-x64-musl@1.13.0':
     resolution: {integrity: sha512-TOh1fqOjyq1OPoht3BDLd7Y+HeMJRwd5g2VNmCQclknEbjp4py5GFRmT4L/rOybF5Af8q0LT9zHs2WGkwlqtrw==}
     cpu: [x64]
     os: [linux]
-    libc: [musl]
 
   '@unrs/resolver-binding-openharmony-arm64@1.13.0':
     resolution: {integrity: sha512-3T2MNtF2dd1yjaXCVqrsi+/3VZeksEzU1hygPzqqkBLVVjn+2iJzXEkxxCKIVFrWnpmEbazeHJp/ruYD0RUVWA==}
@@ -2357,6 +2322,7 @@ packages:
 
   glob@10.4.5:
     resolution: {integrity: sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
     hasBin: true
 
   glob@13.0.7:
@@ -4963,8 +4929,6 @@ snapshots:
       - supports-color
       - vite
       - vitest
-
-  '@uilo/cli-publish@0.1.2': {}
 
   '@uilo/config@1.0.0(@playwright/test@1.65.0)(@typescript-eslint/utils@8.72.2(eslint@9.39.5)(typescript@5.9.3))(@vitejs/plugin-vue@5.2.4(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vue@3.5.13(typescript@5.9.3)))(typescript@5.9.3)(vite@6.4.6(@types/node@26.6.6)(yaml@2.9.1))(vitest@2.1.9)':
     dependencies:
