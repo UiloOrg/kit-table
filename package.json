@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-table",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UTable table component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
